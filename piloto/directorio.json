@@ -1,0 +1,3524 @@
+[
+ {
+  "id": "E-00001",
+  "name": "DALLACHIESA SRL",
+  "trade": "Soluciones para la higiene",
+  "locality": "Ensenada",
+  "barrio": "Centro",
+  "address": "Almafuerte 370",
+  "lat": -34.863809,
+  "lng": -57.8997237
+ },
+ {
+  "id": "E-00002",
+  "name": "LFR Constructora",
+  "trade": "Construcción vial / hormigón",
+  "locality": "La Plata",
+  "barrio": "Melchor Romero",
+  "address": "520 esq. 149"
+ },
+ {
+  "id": "E-00003",
+  "name": "Corralón 10 y 90",
+  "trade": "Materiales para construcción",
+  "locality": "La Plata",
+  "barrio": "Villa Elvira / zona 90",
+  "address": "10 y 90",
+  "lat": -34.9466654,
+  "lng": -57.91418280000001
+ },
+ {
+  "id": "E-00004",
+  "name": "Carnes Leo",
+  "trade": "Carnicerías",
+  "locality": "La Plata",
+  "barrio": "Villa Elvira",
+  "address": "7 e/84 y 85"
+ },
+ {
+  "id": "E-00005",
+  "name": "Carnicería Gustavo",
+  "trade": "Carnicería",
+  "locality": "Ensenada",
+  "barrio": "Centro",
+  "address": "Contarelli 627",
+  "lat": -34.9324382,
+  "lng": -57.9272533
+ },
+ {
+  "id": "E-00006",
+  "name": "Doña Dora Mercado",
+  "trade": "Fiambres y picadas",
+  "locality": "Berisso",
+  "barrio": "Barrio sin confirmar",
+  "address": "Montevideo 2661",
+  "lat": -34.8759505,
+  "lng": -57.86169469999999
+ },
+ {
+  "id": "E-00007",
+  "name": "Sanitarios Coelho",
+  "trade": "Sanitarios",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "33 N° 859"
+ },
+ {
+  "id": "E-00008",
+  "name": "El Rey del Dulce Catering",
+  "trade": "Catering",
+  "locality": "La Plata",
+  "barrio": "San Carlos / Los Hornos",
+  "address": "141 N° 602 esq. 44",
+  "lat": -34.9429945,
+  "lng": -57.9901465
+ },
+ {
+  "id": "E-00009",
+  "name": "KLB Fundas y Bolsos",
+  "trade": "Accesorios textiles",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "32 N° 926",
+  "lat": -34.9067925,
+  "lng": -57.9755396
+ },
+ {
+  "id": "E-00010",
+  "name": "Giovagnni Climatización",
+  "trade": "Climatización",
+  "locality": "La Plata",
+  "barrio": "Tolosa",
+  "address": "19 esquina 520"
+ },
+ {
+  "id": "E-00011",
+  "name": "Pañalera Isabella",
+  "trade": "Pañalera",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "7 N° 1937"
+ },
+ {
+  "id": "E-00012",
+  "name": "Santatia",
+  "trade": "Indumentaria y accesorios",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "61 N° 886 1/2 entre 12 y 13"
+ },
+ {
+  "id": "E-00013",
+  "name": "Domínguez y Asociados",
+  "trade": "Servicios jurídicos",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "28 N° 491"
+ },
+ {
+  "id": "E-00014",
+  "name": "Rancan Pinturerías",
+  "trade": "Pinturería",
+  "locality": "La Plata",
+  "barrio": "Tolosa",
+  "address": "Av. 7 N° 587 esq. 526",
+  "lat": -34.8954346,
+  "lng": -57.97540499999999
+ },
+ {
+  "id": "E-00015",
+  "name": "Anacleto",
+  "trade": "Sanitarios y materiales de construcción",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 44 N° 1031 e/15 y 16"
+ },
+ {
+  "id": "E-00016",
+  "name": "Academia de Conductores Jorge",
+  "trade": "Enseñanza de conducción",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 48 e/13 y 14"
+ },
+ {
+  "id": "E-00017",
+  "name": "Barrios Automotores",
+  "trade": "Taller de chapa y pintura",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 131 N° 788 esq. 524",
+  "lat": -34.9416103,
+  "lng": -57.96877509999999
+ },
+ {
+  "id": "E-00018",
+  "name": "Fangio Concesionarios",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 44 N° 2719",
+  "lat": -34.9505474,
+  "lng": -57.99950690000001
+ },
+ {
+  "id": "E-00019",
+  "name": "Esprit Pourtau SA",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 532 N° 1279 e/20 y 21"
+ },
+ {
+  "id": "E-00020",
+  "name": "Imperio del Cerámico",
+  "trade": "Cerámicos y sanitarios",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 32 N° 1226",
+  "lat": -34.9123541,
+  "lng": -57.9817549
+ },
+ {
+  "id": "E-00021",
+  "name": "Abar Electricidad",
+  "trade": "Distribución de materiales eléctricos",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 44 N° 2424 e/143 y 144",
+  "lat": -34.94547,
+  "lng": -57.99294589999999
+ },
+ {
+  "id": "E-00022",
+  "name": "El Hornero",
+  "trade": "Corralón de materiales",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 44 N° 2786 e/150 y 151"
+ },
+ {
+  "id": "E-00023",
+  "name": "AK Aluminio",
+  "trade": "Carpintería metálica y aberturas",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 60 N° 1655",
+  "lat": -34.9405058,
+  "lng": -57.9635636
+ },
+ {
+  "id": "E-00024",
+  "name": "Melos",
+  "trade": "Mayorista de golosinas",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 13 N° 10 e/32 y 33"
+ },
+ {
+  "id": "E-00025",
+  "name": "La Bolsa Calle 2",
+  "trade": "Papelería y packaging",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 2 N° 608",
+  "lat": -34.9060707,
+  "lng": -57.9498482
+ },
+ {
+  "id": "E-00026",
+  "name": "La Boutique Perfumería Calle 12",
+  "trade": "Perfumería y cosmética",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 12 N° 1217 e/57 y 58"
+ },
+ {
+  "id": "E-00027",
+  "name": "Tienda La Banderita",
+  "trade": "Telas y sedería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 41 N° 1136",
+  "lat": -34.9182868,
+  "lng": -57.9694427
+ },
+ {
+  "id": "E-00028",
+  "name": "American House",
+  "trade": "Juguetería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 8 N° 147 e/35 y 36"
+ },
+ {
+  "id": "E-00029",
+  "name": "La Ideal",
+  "trade": "Panadería y confitería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Diagonal 74 esq. 20"
+ },
+ {
+  "id": "E-00030",
+  "name": "Santa Trinidad",
+  "trade": "Panadería y confitería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 60 esq. 22"
+ },
+ {
+  "id": "E-00031",
+  "name": "Qumara Nutrición y Regeneración",
+  "trade": "Viandas y alimentos saludables",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Diagonal 73 N° 2560 e/20 y 21"
+ },
+ {
+  "id": "E-00032",
+  "name": "IGA Instituto Gastronómico de las Américas",
+  "trade": "Educación gastronómica",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 55 N° 682 e/8 y 9"
+ },
+ {
+  "id": "E-00033",
+  "name": "La Plata Equipamientos",
+  "trade": "Accesorios y equipamiento automotor",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 149 N° 587",
+  "lat": -34.9503571,
+  "lng": -57.99961039999999
+ },
+ {
+  "id": "E-00034",
+  "name": "Sanitarios Provemat",
+  "trade": "Sanitarios y grifería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 42 N° 475 e/4 y 5"
+ },
+ {
+  "id": "E-00035",
+  "name": "YPF — Complejo Industrial La Plata (Refinería Ing. Enrique Mosconi)",
+  "trade": "Refinería de petróleo",
+  "locality": "Ensenada",
+  "barrio": "Zona portuaria",
+  "address": "Zona portuaria, acceso por calle Baradero (número pendiente)"
+ },
+ {
+  "id": "E-00036",
+  "name": "Astillero Río Santiago (ARS)",
+  "trade": "Construcción y reparación naval",
+  "locality": "Ensenada",
+  "barrio": "Río Santiago",
+  "address": "Margen del Río Santiago (dirección postal pendiente)"
+ },
+ {
+  "id": "E-00037",
+  "name": "Ternium Argentina — Planta Ensenada",
+  "trade": "Siderurgia (laminado en frío)",
+  "locality": "Ensenada",
+  "barrio": "Barrio sin confirmar",
+  "address": "Dirección pendiente"
+ },
+ {
+  "id": "E-00038",
+  "name": "Oxbow Copetro",
+  "trade": "Calcinación de coque de petróleo",
+  "locality": "Ensenada",
+  "barrio": "Barrio Campamento",
+  "address": "Dirección pendiente"
+ },
+ {
+  "id": "E-00039",
+  "name": "TecPlata — Terminal de contenedores",
+  "trade": "Logística portuaria",
+  "locality": "Ensenada / Berisso (a confirmar)",
+  "barrio": "Zona portuaria",
+  "address": "Puerto La Plata (dirección pendiente)"
+ },
+ {
+  "id": "E-00040",
+  "name": "Consorcio de Gestión del Puerto La Plata",
+  "trade": "Administración portuaria",
+  "locality": "Ensenada",
+  "barrio": "Centro",
+  "address": "Ortiz de Rosas 151",
+  "lat": -34.8638985,
+  "lng": -57.8985502
+ },
+ {
+  "id": "E-00041",
+  "name": "Diario El Día",
+  "trade": "Medios y gráfica",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 80 N° 815",
+  "lat": -34.9091079,
+  "lng": -57.9491981
+ },
+ {
+  "id": "E-00042",
+  "name": "Hospital Italiano de La Plata",
+  "trade": "Salud privada",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 51 N° 1725 e/ 29 y 30"
+ },
+ {
+  "id": "E-00043",
+  "name": "Hospital Español de La Plata",
+  "trade": "Salud privada (mutual)",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 9 N° 175 e/ 35 y 36"
+ },
+ {
+  "id": "E-00044",
+  "name": "Cervecería Modelo",
+  "trade": "Gastronomía (cervecería y restaurante)",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 54 N° 496 (54 y 5)",
+  "lat": -34.9149032,
+  "lng": -57.9447808
+ },
+ {
+  "id": "E-00045",
+  "name": "Carrefour Hipermercado La Plata",
+  "trade": "Hipermercado",
+  "locality": "La Plata",
+  "barrio": "Ringuelet / Gonnet",
+  "address": "Camino Gral. Belgrano e/ 514 y 517",
+  "lat": -34.8942998,
+  "lng": -57.9994752
+ },
+ {
+  "id": "E-00046",
+  "name": "Sodimac La Plata",
+  "trade": "Mejoramiento del hogar",
+  "locality": "La Plata",
+  "barrio": "Ringuelet / Gonnet",
+  "address": "Camino Gral. Belgrano s/n e/ 514 y 517"
+ },
+ {
+  "id": "E-00047",
+  "name": "ChangoMás La Plata (ex Walmart)",
+  "trade": "Hipermercado",
+  "locality": "La Plata",
+  "barrio": "Gonnet",
+  "address": "Camino Centenario 1876",
+  "lat": -34.8921849,
+  "lng": -57.9999738
+ },
+ {
+  "id": "E-00048",
+  "name": "Cooperativa Obrera — sucursal La Plata",
+  "trade": "Supermercado",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 7 e/ 57 y 58"
+ },
+ {
+  "id": "E-00049",
+  "name": "Supermercados El Nene S.A. — Av. 60",
+  "trade": "Supermercado (cadena local)",
+  "locality": "La Plata",
+  "barrio": "Los Hornos",
+  "address": "Av. 60 N° 2562 (60 y 146)",
+  "lat": -34.943407,
+  "lng": -57.96579199999999
+ },
+ {
+  "id": "E-00050",
+  "name": "Supermercados El Nene S.A. — Av. 59",
+  "trade": "Supermercado (cadena local)",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 59 N° 2086"
+ },
+ {
+  "id": "E-00051",
+  "name": "Supermercado El Nene III",
+  "trade": "Supermercado (cadena local)",
+  "locality": "La Plata",
+  "barrio": "Gambier",
+  "address": "Av. 44 e/ 149 y 150"
+ },
+ {
+  "id": "E-00052",
+  "name": "Almacenes de Marca",
+  "trade": "Supermercado / almacén",
+  "locality": "La Plata",
+  "barrio": "Gambier",
+  "address": "Av. 44 N° 2739 e/ 149 y 150"
+ },
+ {
+  "id": "E-00053",
+  "name": "Cooperativa La Amistad",
+  "trade": "Supermercado cooperativo",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 25 e/ 39 y 40"
+ },
+ {
+  "id": "E-00054",
+  "name": "Distribebidas La Plata",
+  "trade": "Distribuidora de bebidas",
+  "locality": "La Plata",
+  "barrio": "Los Hornos",
+  "address": "Calle 149 esq. 54"
+ },
+ {
+  "id": "E-00055",
+  "name": "Guillermo Simone S.A. (Ford)",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "San Carlos",
+  "address": "Av. 44 y calle 135 (Av. 44 N° 2017)",
+  "lat": -34.9375966,
+  "lng": -57.9852557
+ },
+ {
+  "id": "E-00056",
+  "name": "Vicente Zingaro e Hijos (Volkswagen) — Tolosa",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Tolosa",
+  "address": "Av. 13 N° 685 esq. 525",
+  "lat": -34.9180469,
+  "lng": -57.95987100000001
+ },
+ {
+  "id": "E-00057",
+  "name": "Vicente Zingaro e Hijos (Volkswagen) — Av. 44",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Gambier",
+  "address": "Av. 44 y calle 145",
+  "lat": -34.946742,
+  "lng": -57.9947362
+ },
+ {
+  "id": "E-00058",
+  "name": "Autosiglo La Plata (Toyota)",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 44 (número pendiente)"
+ },
+ {
+  "id": "E-00059",
+  "name": "Peara (Fiat)",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Gonnet / Gambier",
+  "address": "Camino Centenario y 509 / Av. 44 y 143"
+ },
+ {
+  "id": "E-00060",
+  "name": "IVECAM (Iveco)",
+  "trade": "Concesionaria de camiones",
+  "locality": "La Plata",
+  "barrio": "Gambier",
+  "address": "Av. 44 N° 2825 e/ 151 y 152"
+ },
+ {
+  "id": "E-00061",
+  "name": "La Plata Trucks — Grupo Catenaro (Foton)",
+  "trade": "Concesionaria de utilitarios y camiones",
+  "locality": "La Plata",
+  "barrio": "Tolosa",
+  "address": "Av. 13 y calle 527 (taller: calle 71 N° 620 e/ 7 y 8)"
+ },
+ {
+  "id": "E-00062",
+  "name": "MAVA S.A.",
+  "trade": "Corralón / materiales de construcción",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 32 N° 124",
+  "lat": -34.8917692,
+  "lng": -57.95888000000001
+ },
+ {
+  "id": "E-00063",
+  "name": "Mas Materiales S.A.",
+  "trade": "Corralón mayorista y minorista",
+  "locality": "La Plata",
+  "barrio": "Gambier",
+  "address": "Av. 44 N° 2574 e/ 146 y 147"
+ },
+ {
+  "id": "E-00064",
+  "name": "Belltec Construcciones S.A.",
+  "trade": "Constructora (viviendas y locales)",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Cantilo e/ Camino Gral. Belgrano y 21a"
+ },
+ {
+  "id": "E-00065",
+  "name": "Arquitectura DPA S.A.",
+  "trade": "Constructora (obras civiles e hidráulicas)",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 45 N° 1376",
+  "lat": -34.9262108,
+  "lng": -57.9699376
+ },
+ {
+  "id": "E-00066",
+  "name": "Viviendas Aconcagua",
+  "trade": "Viviendas prefabricadas",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 44 N° 393 e/ 2 y 3"
+ },
+ {
+  "id": "E-00067",
+  "name": "Ferretería Catedral",
+  "trade": "Ferretería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 51 esq. 16"
+ },
+ {
+  "id": "E-00068",
+  "name": "Ferretería La Nueva Lucha S.A.",
+  "trade": "Ferretería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 73 esq. 41"
+ },
+ {
+  "id": "E-00069",
+  "name": "Ferretería Berteri S.R.L.",
+  "trade": "Ferretería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 38 N° 1049 esq. 16",
+  "lat": -34.9138285,
+  "lng": -57.97142789999999
+ },
+ {
+  "id": "E-00070",
+  "name": "Ferretería La Campana",
+  "trade": "Ferretería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 49 N° 799 esq. 11",
+  "lat": -34.9178822,
+  "lng": -57.9545511
+ },
+ {
+  "id": "E-00071",
+  "name": "Casa García (ferretería)",
+  "trade": "Ferretería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 79 N° 995 e/ 4 y 5"
+ },
+ {
+  "id": "E-00072",
+  "name": "Ferretería 44",
+  "trade": "Ferretería",
+  "locality": "La Plata",
+  "barrio": "Gambier / Los Hornos",
+  "address": "Av. 44 N° 2896 esq. 153",
+  "lat": -34.9541558,
+  "lng": -58.002641
+ },
+ {
+  "id": "E-00073",
+  "name": "El Vesubio (ferretería)",
+  "trade": "Ferretería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 73 N° 1300 esq. 8",
+  "lat": -34.9211431,
+  "lng": -57.9433709
+ },
+ {
+  "id": "E-00074",
+  "name": "Sanitarios Olmos",
+  "trade": "Ferretería",
+  "locality": "La Plata",
+  "barrio": "Lisandro Olmos",
+  "address": "Av. 44 esq. 186",
+  "lat": -34.9851023,
+  "lng": -58.0369385
+ },
+ {
+  "id": "E-00075",
+  "name": "Il Verdi Ristorante",
+  "trade": "Restaurante italiano",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Diagonal 93 N° 184",
+  "lat": -34.9390813,
+  "lng": -57.9598204
+ },
+ {
+  "id": "E-00076",
+  "name": "La Carbonería",
+  "trade": "Restaurante (parrilla)",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 59 N° 732 e/ 9 y 10"
+ },
+ {
+  "id": "E-00077",
+  "name": "Bagdad Cena Show",
+  "trade": "Restaurante con espectáculo",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 55 N° 536 e/ 5 y 6"
+ },
+ {
+  "id": "E-00078",
+  "name": "Aureliano",
+  "trade": "Restaurante",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 51 N° 1196 esq. 19",
+  "lat": -34.9265472,
+  "lng": -57.96098939999999
+ },
+ {
+  "id": "E-00079",
+  "name": "Juan Domingo Resto Bar",
+  "trade": "Restaurante / bar",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 58 N° 823 e/ 11 y 12"
+ },
+ {
+  "id": "E-00080",
+  "name": "Helados Artesanales Bonmi",
+  "trade": "Heladería y venta mayorista",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 31 esq. 61"
+ },
+ {
+  "id": "E-00081",
+  "name": "Kiara Automotora S.A. (Chevrolet) — Av. 44",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 44 N° 2346",
+  "lat": -34.9439121,
+  "lng": -57.99138769999999
+ },
+ {
+  "id": "E-00082",
+  "name": "Kiara Automotora S.A. (Chevrolet) — Camino Centenario",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Gonnet",
+  "address": "Camino Parque Centenario e/ 509 y 510"
+ },
+ {
+  "id": "E-00083",
+  "name": "Motor Plat (Renault)",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 7 N° 1565",
+  "lat": -34.9247438,
+  "lng": -57.9367558
+ },
+ {
+  "id": "E-00084",
+  "name": "Autos Ciara (Renault)",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 44 N° 2305"
+ },
+ {
+  "id": "E-00085",
+  "name": "Pi Ingeniería (Citroën)",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Tolosa",
+  "address": "Calle 13 N° 363 e/ 528 y 529",
+  "lat": -34.9031965,
+  "lng": -57.9790894
+ },
+ {
+  "id": "E-00086",
+  "name": "Esprit Pourtau (Citroën) — Av. 44",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Gambier",
+  "address": "Av. 44 N° 2518 e/ 145 y 146"
+ },
+ {
+  "id": "E-00087",
+  "name": "Esprit Pourtau (Citroën) — calle 531",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 531 N° 2540",
+  "lat": -34.912396,
+  "lng": -57.9841144
+ },
+ {
+  "id": "E-00088",
+  "name": "Cityssan (Nissan)",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Gonnet / Ringuelet",
+  "address": "Camino Centenario e/ 511 y 512",
+  "lat": -34.8885183,
+  "lng": -57.9988803
+ },
+ {
+  "id": "E-00089",
+  "name": "Sport Cars (Jeep)",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 44 N° 1784",
+  "lat": -34.93296290000001,
+  "lng": -57.9793255
+ },
+ {
+  "id": "E-00090",
+  "name": "ABC Vehículos (Honda)",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 7 N° 176",
+  "lat": -34.9032457,
+  "lng": -57.9646006
+ },
+ {
+  "id": "E-00091",
+  "name": "Catenaro Automotores S.A. (Hyundai)",
+  "trade": "Concesionaria automotriz",
+  "locality": "La Plata",
+  "barrio": "Gonnet",
+  "address": "Camino Centenario y calle 501",
+  "lat": -34.8803761,
+  "lng": -58.0105035
+ },
+ {
+  "id": "E-00092",
+  "name": "Supermercado DIA — Berisso, Montevideo 1020",
+  "trade": "Supermercado",
+  "locality": "Berisso",
+  "barrio": "Centro",
+  "address": "Av. Montevideo 1020",
+  "lat": -34.8696822,
+  "lng": -57.8814906
+ },
+ {
+  "id": "E-00093",
+  "name": "Supermercado DIA — Berisso, Montevideo 2181",
+  "trade": "Supermercado",
+  "locality": "Berisso",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. Montevideo 2181",
+  "lat": -34.8742433,
+  "lng": -57.8679655
+ },
+ {
+  "id": "E-00094",
+  "name": "Supermercado DIA — La Plata, 120 y 80",
+  "trade": "Supermercado",
+  "locality": "La Plata",
+  "barrio": "Villa Elvira",
+  "address": "Av. 120 esq. 80"
+ },
+ {
+  "id": "E-00095",
+  "name": "Supermercados El Nene — Av. 7 y 80",
+  "trade": "Supermercado",
+  "locality": "La Plata",
+  "barrio": "Villa Elvira",
+  "address": "Av. 7 esq. 80 N° 2349"
+ },
+ {
+  "id": "E-00096",
+  "name": "Supermercados El Nene — Tolosa",
+  "trade": "Supermercado",
+  "locality": "La Plata",
+  "barrio": "Tolosa",
+  "address": "Av. 528 bis N° 331 e/ 116 y 117"
+ },
+ {
+  "id": "E-00097",
+  "name": "Mava S.A. — sucursal City Bell",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Cno. Gral. Belgrano y 458 N° 1816"
+ },
+ {
+  "id": "E-00098",
+  "name": "Mercoplat S.A.",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 18 N° 409 e/ 40 y 41"
+ },
+ {
+  "id": "E-00099",
+  "name": "Maderera Platense",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 122 esq. 41"
+ },
+ {
+  "id": "E-00100",
+  "name": "Agro Maderera La Plata",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 137 N° 415",
+  "lat": -34.9363082,
+  "lng": -57.9909563
+ },
+ {
+  "id": "E-00101",
+  "name": "Aserradero Nelson S.A.",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 120 y 524",
+  "lat": -34.8825259,
+  "lng": -57.9657205
+ },
+ {
+  "id": "E-00102",
+  "name": "Maderas Artola",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Ringuelet",
+  "address": "Av. 19 N° 1639 e/ 516 y 517, Ringuelet"
+ },
+ {
+  "id": "E-00103",
+  "name": "Maderas 66",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 66 N° 2981 e/ 154 y 155",
+  "lat": -34.9707309,
+  "lng": -57.9842374
+ },
+ {
+  "id": "E-00104",
+  "name": "San Pedro Maderas",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Gonnet",
+  "address": "Cno. Gral. Belgrano esq. 495, Gonnet",
+  "lat": -34.888143,
+  "lng": -58.0257954
+ },
+ {
+  "id": "E-00105",
+  "name": "Maderera Romero",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Melchor Romero",
+  "address": "Calle 160 e/ 521 y 522, Melchor Romero"
+ },
+ {
+  "id": "E-00106",
+  "name": "Maderera JF",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 72 N° 628",
+  "lat": -34.93223,
+  "lng": -57.9279137
+ },
+ {
+  "id": "E-00107",
+  "name": "Maderera San Francisco",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 487 e/ Cno. Gral. Belgrano y 21"
+ },
+ {
+  "id": "E-00108",
+  "name": "Maderera 32",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 32 e/ 141 y 142",
+  "lat": -34.9327677,
+  "lng": -58.004293
+ },
+ {
+  "id": "E-00109",
+  "name": "MP Maderera",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Lisandro Olmos",
+  "address": "Av. 44 esq. 209, Lisandro Olmos"
+ },
+ {
+  "id": "E-00110",
+  "name": "El Emporio del Zinc",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 31 y 42"
+ },
+ {
+  "id": "E-00111",
+  "name": "Maderera Los 5 Pinos",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Lisandro Olmos",
+  "address": "Ruta 36 e/ 53 y 54, Lisandro Olmos"
+ },
+ {
+  "id": "E-00112",
+  "name": "Madersat",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 131 y 65"
+ },
+ {
+  "id": "E-00113",
+  "name": "Fantuzzi Maderas",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Los Hornos",
+  "address": "Av. 137 N° 1486 e/ 62 y 63, Los Hornos"
+ },
+ {
+  "id": "E-00114",
+  "name": "Leiva Maderas",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 1 N° 2030 e/ 73 y 74"
+ },
+ {
+  "id": "E-00115",
+  "name": "Maderera La Loma",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 38 N° 1780",
+  "lat": -34.9279505,
+  "lng": -57.98605069999999
+ },
+ {
+  "id": "E-00116",
+  "name": "Los Sobrinos (maderera)",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 146 e/ 52 y 54"
+ },
+ {
+  "id": "E-00117",
+  "name": "Maderas Dos Hermanos",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 7 y 629",
+  "lat": -34.9699316,
+  "lng": -57.876569
+ },
+ {
+  "id": "E-00118",
+  "name": "Maderas Kikue",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Melchor Romero",
+  "address": "Av. 520 e/ 161 y 163"
+ },
+ {
+  "id": "E-00119",
+  "name": "Maderera City Bell",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Calle 7 bis e/ 475 y 476, City Bell",
+  "lat": -34.8618123,
+  "lng": -58.0364647
+ },
+ {
+  "id": "E-00120",
+  "name": "Maderas Misiones",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Ruta 36 e/ 45 y 46"
+ },
+ {
+  "id": "E-00121",
+  "name": "Maderas City",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Cno. Centenario e/ 461c y 461d, City Bell"
+ },
+ {
+  "id": "E-00122",
+  "name": "Aserradero Belgrano",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Villa Elisa",
+  "address": "Cno. Gral. Belgrano e/ 411 y 41, Villa Elisa"
+ },
+ {
+  "id": "E-00123",
+  "name": "Adriel Maderera",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 7 N° 603",
+  "lat": -34.9535188,
+  "lng": -57.8991428
+ },
+ {
+  "id": "E-00124",
+  "name": "Maderera San Carlos",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 32 N° 2681 e/ 148 y 149"
+ },
+ {
+  "id": "E-00125",
+  "name": "El Terreno (maderera)",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 25 N° 512",
+  "lat": -34.9258472,
+  "lng": -57.97570460000001
+ },
+ {
+  "id": "E-00126",
+  "name": "Maderas Pepe SH",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 44 N° 2418",
+  "lat": -34.9453243,
+  "lng": -57.99294820000001
+ },
+ {
+  "id": "E-00127",
+  "name": "Aserradero Ibsen Vega",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 44 y 165"
+ },
+ {
+  "id": "E-00128",
+  "name": "Maderera Gutiérrez",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 419 N° 720",
+  "lat": -34.8552273,
+  "lng": -58.0809296
+ },
+ {
+  "id": "E-00129",
+  "name": "Bulecevich SRL",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 69 N° 617 e/ 7 y 8"
+ },
+ {
+  "id": "E-00130",
+  "name": "Maderera del Valle Melchor Romero",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Melchor Romero",
+  "address": "Av. 520 e/ 151 y 152"
+ },
+ {
+  "id": "E-00131",
+  "name": "Maderera La Postrera",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 66 N° 2032 e/ 135 y 136"
+ },
+ {
+  "id": "E-00132",
+  "name": "Ferreplac",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 1 N° 2137 e/ 75 y 76"
+ },
+ {
+  "id": "E-00133",
+  "name": "Maderera del Colegio",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Cno. Gral. Belgrano 464",
+  "lat": -34.8712733,
+  "lng": -58.09335230000001
+ },
+ {
+  "id": "E-00134",
+  "name": "La Esperanza (maderera)",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Lisandro Olmos",
+  "address": "Av. 44 esq. 186, Lisandro Olmos",
+  "lat": -34.9850662,
+  "lng": -58.0370167
+ },
+ {
+  "id": "E-00135",
+  "name": "Maderera Etcheverry",
+  "trade": "Maderera / aserradero",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 44 y 217"
+ },
+ {
+  "id": "E-00136",
+  "name": "Churros San Fermín",
+  "trade": "Panadería y confitería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 7 N° 413 e/ 40 y 41"
+ },
+ {
+  "id": "E-00137",
+  "name": "Confitería Les Zalle",
+  "trade": "Panadería y confitería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 25 y 58"
+ },
+ {
+  "id": "E-00138",
+  "name": "La Piedad (panadería)",
+  "trade": "Panadería y confitería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 37 N° 761 e/ 9 y 10"
+ },
+ {
+  "id": "E-00139",
+  "name": "El Rey del Sabor",
+  "trade": "Panadería y confitería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 13 esq. 38"
+ },
+ {
+  "id": "E-00140",
+  "name": "La Perla (panadería)",
+  "trade": "Panadería y confitería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 38 esq. 17"
+ },
+ {
+  "id": "E-00141",
+  "name": "Le Crois — calle 44",
+  "trade": "Panadería y confitería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 44 N° 701 esq. 9",
+  "lat": -34.9349006,
+  "lng": -57.879823
+ },
+ {
+  "id": "E-00142",
+  "name": "Le Crois — calle 54",
+  "trade": "Panadería y confitería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 54 N° 544 e/ 5 y 6"
+ },
+ {
+  "id": "E-00143",
+  "name": "Le Crois — calle 59",
+  "trade": "Panadería y confitería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 59 N° 1519 e/ 25 y 26"
+ },
+ {
+  "id": "E-00144",
+  "name": "Le Crois — Diagonal 73",
+  "trade": "Panadería y confitería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 73 esq. 4"
+ },
+ {
+  "id": "E-00145",
+  "name": "Color Graf",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 73 N° 2721 e/ 22 y 23"
+ },
+ {
+  "id": "E-00146",
+  "name": "Dicoplan",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 74 N° 1262",
+  "lat": -34.9118659,
+  "lng": -57.955032
+ },
+ {
+  "id": "E-00147",
+  "name": "Claxon Serigrafía",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Tolosa",
+  "address": "Calle 4 N° 746 e/ 524 y 525, Tolosa"
+ },
+ {
+  "id": "E-00148",
+  "name": "Gráfica Fusión",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 4 N° 884 e/ 49 y 50"
+ },
+ {
+  "id": "E-00149",
+  "name": "RC Gráfica",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 73 N° 784 e/ 2 y 3"
+ },
+ {
+  "id": "E-00150",
+  "name": "Imprenta Servicop",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 50 N° 742",
+  "lat": -34.917454,
+  "lng": -57.952654
+ },
+ {
+  "id": "E-00151",
+  "name": "LG&L Gráfica Adhesiva",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Tolosa",
+  "address": "Av. 7 N° 253 e/ 529 y 530, Tolosa",
+  "lat": -34.8983775,
+  "lng": -57.97164650000001
+ },
+ {
+  "id": "E-00152",
+  "name": "Grafikar, Sociedad de Impresores",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 40 N° 569",
+  "lat": -34.906697,
+  "lng": -57.9593775
+ },
+ {
+  "id": "E-00153",
+  "name": "Cromo Servicios Gráficos",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 30 N° 470 e/ 41 y 42"
+ },
+ {
+  "id": "E-00154",
+  "name": "Gráfica Prisma",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 7 N° 1131 e/ 55 y 56"
+ },
+ {
+  "id": "E-00155",
+  "name": "Pablo Molinari Impresos",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 2 N° 1455/1457"
+ },
+ {
+  "id": "E-00156",
+  "name": "Antonio e Hijos Imprenta",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 54 N° 2386 e/ 142 y 143"
+ },
+ {
+  "id": "E-00157",
+  "name": "INK 545",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 5 N° 640 e/ 44 y 45, local 2"
+ },
+ {
+  "id": "E-00158",
+  "name": "Copy Mas",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 7 N° 668 e/ 45 y 46, local 10"
+ },
+ {
+  "id": "E-00159",
+  "name": "Gráfica y Producto",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 56 N° 1765",
+  "lat": -34.93958569999999,
+  "lng": -57.9697208
+ },
+ {
+  "id": "E-00160",
+  "name": "Gráfica Titan",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 526 N° 2781 e/ 22 bis y 23"
+ },
+ {
+  "id": "E-00161",
+  "name": "Blur Diseño y Gráfica",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 11 N° 1329 e/ 59 y 60"
+ },
+ {
+  "id": "E-00162",
+  "name": "INK Estación Gráfica",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Calle 472 e/ 14 y 14A, City Bell"
+ },
+ {
+  "id": "E-00163",
+  "name": "Gráfica Copia Norte",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Gonnet",
+  "address": "Calle 14 e/ 501 y acceso Club Universitario, Gonnet"
+ },
+ {
+  "id": "E-00164",
+  "name": "Estudio A4 (gráfica)",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 80 e/ 116 y 117"
+ },
+ {
+  "id": "E-00165",
+  "name": "Drups Almacén Gráfico",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 62 N° 932",
+  "lat": -34.9289389,
+  "lng": -57.9459217
+ },
+ {
+  "id": "E-00166",
+  "name": "Gráfica LP",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 159 N° 1815",
+  "lat": -34.9779718,
+  "lng": -57.9849518
+ },
+ {
+  "id": "E-00167",
+  "name": "By Tonner",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 6 N° 778 e/ 47 y 48"
+ },
+ {
+  "id": "E-00168",
+  "name": "Berracos Gráfica",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 29 esq. 41"
+ },
+ {
+  "id": "E-00169",
+  "name": "MD Servicios Gráficos",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 28 N° 626 e/ 44 y 45"
+ },
+ {
+  "id": "E-00170",
+  "name": "Zafiro Studio",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 133 y 61"
+ },
+ {
+  "id": "E-00171",
+  "name": "Trama (imprenta)",
+  "trade": "Imprenta / gráfica",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 10 N° 723",
+  "lat": -34.9155324,
+  "lng": -57.9558311
+ },
+ {
+  "id": "E-00172",
+  "name": "La Posada de Berenice",
+  "trade": "Residencia universitaria / hostel",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 47 N° 957",
+  "lat": -34.9197905,
+  "lng": -57.95986739999999
+ },
+ {
+  "id": "E-00173",
+  "name": "Hotel El Retiro",
+  "trade": "Hotel",
+  "locality": "La Plata",
+  "barrio": "Ringuelet / Gonnet",
+  "address": "Calle 19 N° 2458 e/ 506 y 508"
+ },
+ {
+  "id": "E-00174",
+  "name": "Hotel del Rey",
+  "trade": "Hotel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Plaza Paso N° 180",
+  "lat": -34.916228,
+  "lng": -57.96070629999999
+ },
+ {
+  "id": "E-00175",
+  "name": "La Plata Hostel",
+  "trade": "Hostel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 50 N° 1066 e/ 16 y 17"
+ },
+ {
+  "id": "E-00176",
+  "name": "Mueblería Macizo",
+  "trade": "Mueblería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 7 N° 428",
+  "lat": -34.9076563,
+  "lng": -57.9590224
+ },
+ {
+  "id": "E-00177",
+  "name": "FOR-SER Muebles",
+  "trade": "Mueblería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 56 N° 1029",
+  "lat": -34.9258578,
+  "lng": -57.9545113
+ },
+ {
+  "id": "E-00178",
+  "name": "Mobilis Amoblamientos",
+  "trade": "Amoblamientos de cocina",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 7 N° 441 e/ 40 y 41"
+ },
+ {
+  "id": "E-00179",
+  "name": "Tundra Muebles",
+  "trade": "Fábrica y venta de muebles",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 7 N° 181 / Calle 7 N° 1236"
+ },
+ {
+  "id": "E-00180",
+  "name": "Casa Martha",
+  "trade": "Mueblería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 96 N° 299 esq. 123",
+  "lat": -34.9420637,
+  "lng": -57.8987604
+ },
+ {
+  "id": "E-00181",
+  "name": "Amoblamientos La Plata",
+  "trade": "Muebles a medida",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 50 N° 446",
+  "lat": -34.9119841,
+  "lng": -57.94638879999999
+ },
+ {
+  "id": "E-00182",
+  "name": "Brexa Pinturas",
+  "trade": "Pinturería y distribuidora",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 143 esq. 45 (y sucursales)"
+ },
+ {
+  "id": "E-00183",
+  "name": "Rancolor Pinturas",
+  "trade": "Pinturería",
+  "locality": "La Plata",
+  "barrio": "Tolosa",
+  "address": "Av. 7 esq. 526, Tolosa",
+  "lat": -34.8954751,
+  "lng": -57.97565609999999
+ },
+ {
+  "id": "E-00184",
+  "name": "Vidriería Llanos Hnos.",
+  "trade": "Vidriería",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Cno. Gral. Belgrano e/ 473 y 473 bis, City Bell"
+ },
+ {
+  "id": "E-00185",
+  "name": "Vidriería y Carpintería de Aluminio Pipa",
+  "trade": "Vidriería y aberturas",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 1 N° 2363 e/ 80 y 80 bis"
+ },
+ {
+  "id": "E-00186",
+  "name": "Il Capo — Plaza Azcuénaga",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Plaza Azcuénaga esq. 44"
+ },
+ {
+  "id": "E-00187",
+  "name": "Heladería Positano",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 4 esq. 42"
+ },
+ {
+  "id": "E-00188",
+  "name": "A los Mandarines",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 60 N° 1389",
+  "lat": -34.9354302,
+  "lng": -57.9579269
+ },
+ {
+  "id": "E-00189",
+  "name": "Franchini Helados — 12 y 56",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 12 y 56"
+ },
+ {
+  "id": "E-00190",
+  "name": "Plums Helados — City Bell",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Cantilo N° 322, City Bell",
+  "lat": -34.8690767,
+  "lng": -58.04435220000001
+ },
+ {
+  "id": "E-00191",
+  "name": "Plums Helados — Gonnet",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Gonnet",
+  "address": "Calle 504 y Camino Centenario, Gonnet",
+  "lat": -34.8826072,
+  "lng": -58.00682879999999
+ },
+ {
+  "id": "E-00192",
+  "name": "Brizzi Helados",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 79 N° 796",
+  "lat": -34.9155924,
+  "lng": -57.9393189
+ },
+ {
+  "id": "E-00193",
+  "name": "Frozz Helados",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 60 e/ 10 y 11"
+ },
+ {
+  "id": "E-00194",
+  "name": "Helados Centauro",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 32 y 19"
+ },
+ {
+  "id": "E-00195",
+  "name": "Freddo — City Bell",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Cantilo 267, City Bell",
+  "lat": -34.8683105,
+  "lng": -58.0442317
+ },
+ {
+  "id": "E-00196",
+  "name": "Tibet Helados",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 69 esq. 26"
+ },
+ {
+  "id": "E-00197",
+  "name": "Heladería Roma",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 7 N° 257",
+  "lat": -34.9050854,
+  "lng": -57.96328919999999
+ },
+ {
+  "id": "E-00198",
+  "name": "Thionis Helados",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 51 N° 637",
+  "lat": -34.85184479999999,
+  "lng": -58.08890049999999
+ },
+ {
+  "id": "E-00199",
+  "name": "Les Amis Helados",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 73 esq. 65"
+ },
+ {
+  "id": "E-00200",
+  "name": "Divento Helados",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 73 esq. 43"
+ },
+ {
+  "id": "E-00201",
+  "name": "La Sorbetière",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 11 esq. 50"
+ },
+ {
+  "id": "E-00202",
+  "name": "Cereza Helados — City Bell",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Cantilo esq. 5, City Bell"
+ },
+ {
+  "id": "E-00203",
+  "name": "Trivento Helados",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Plaza H. Yrigoyen N° 15",
+  "lat": -34.9312891,
+  "lng": -57.95355849999999
+ },
+ {
+  "id": "E-00204",
+  "name": "Posta del Sol (heladería)",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 6 N° 551 esq. 41",
+  "lat": -34.9088714,
+  "lng": -57.9555819
+ },
+ {
+  "id": "E-00205",
+  "name": "Heladería Fret's",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 17 N° 1598",
+  "lat": -34.9343733,
+  "lng": -57.9461647
+ },
+ {
+  "id": "E-00206",
+  "name": "Muk Helados",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 12 N° 1622",
+  "lat": -34.9299435,
+  "lng": -57.9404127
+ },
+ {
+  "id": "E-00207",
+  "name": "Mom's Helados",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 13 esq. 42"
+ },
+ {
+  "id": "E-00208",
+  "name": "La Veneciana (heladería)",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 12 N° 1234 e/ 57 y 58"
+ },
+ {
+  "id": "E-00209",
+  "name": "Helados Zohel",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 44 N° 2215"
+ },
+ {
+  "id": "E-00210",
+  "name": "Trento Helados",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 46 N° 847",
+  "lat": -34.9168494,
+  "lng": -57.95815189999999
+ },
+ {
+  "id": "E-00211",
+  "name": "Glaseé Helados",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 60 N° 843",
+  "lat": -34.9252086,
+  "lng": -57.9466279
+ },
+ {
+  "id": "E-00212",
+  "name": "Bell Gelato",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 22 N° 530",
+  "lat": -34.923461,
+  "lng": -57.97219349999999
+ },
+ {
+  "id": "E-00213",
+  "name": "Don Rhonn Helados",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 19 esq. 47"
+ },
+ {
+  "id": "E-00214",
+  "name": "Helados Venetto",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 76 esq. 22"
+ },
+ {
+  "id": "E-00215",
+  "name": "El Cardón Eventos",
+  "trade": "Catering y eventos",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. Arana y 6"
+ },
+ {
+  "id": "E-00216",
+  "name": "Brugge Catering",
+  "trade": "Catering empresarial y comedores",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 30 N° 3327",
+  "lat": -34.89700430000001,
+  "lng": -58.02634549999999
+ },
+ {
+  "id": "E-00217",
+  "name": "Tierra de Cocineros",
+  "trade": "Catering y viandas empresariales",
+  "locality": "La Plata",
+  "barrio": "Tolosa",
+  "address": "Calle 524 N° 1033 e/ 5 y 6, Tolosa"
+ },
+ {
+  "id": "E-00218",
+  "name": "Sabores City Bell",
+  "trade": "Catering",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Calle 13 N° 1537, City Bell",
+  "lat": -34.8794042,
+  "lng": -58.05347200000001
+ },
+ {
+  "id": "E-00219",
+  "name": "LM Catering",
+  "trade": "Catering",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Cantilo N° 3340, City Bell",
+  "lat": -34.881669,
+  "lng": -58.0535165
+ },
+ {
+  "id": "E-00220",
+  "name": "Los Pergaminos Catering",
+  "trade": "Catering",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 38 N° 887 e/ 12 y 13"
+ },
+ {
+  "id": "E-00221",
+  "name": "Catering Jacob",
+  "trade": "Catering",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 123 e/ 604 y 605"
+ },
+ {
+  "id": "E-00222",
+  "name": "Narigucho",
+  "trade": "Rotisería / autoservicio",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 55 esq. 22"
+ },
+ {
+  "id": "E-00223",
+  "name": "Sociedad Argentina (vinoteca)",
+  "trade": "Vinoteca y picadas",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 12 N° 260 e/ 37 y 38"
+ },
+ {
+  "id": "E-00224",
+  "name": "La Plata Cocina",
+  "trade": "Viandas",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 50 N° 433",
+  "lat": -34.911512,
+  "lng": -57.9464021
+ },
+ {
+  "id": "E-00225",
+  "name": "Jalapeño Comida Mexicana",
+  "trade": "Comida mexicana (delivery)",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 8 N° 1118 e/ 55 y 56"
+ },
+ {
+  "id": "E-00226",
+  "name": "Bien de Campo",
+  "trade": "Picadas y bebidas (delivery)",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 51 N° 1256 e/ 20 y 21"
+ },
+ {
+  "id": "E-00227",
+  "name": "Olivares Almacén Gourmet",
+  "trade": "Almacén gourmet",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 46 N° 849 esq. 12",
+  "lat": -34.9168817,
+  "lng": -57.9581935
+ },
+ {
+  "id": "E-00228",
+  "name": "A Pollo Limpio",
+  "trade": "Rotisería (3 locales)",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 13 y 32 / 44 y 147 / 7 y 72"
+ },
+ {
+  "id": "E-00229",
+  "name": "Lola (fábrica de sándwiches de miga)",
+  "trade": "Sándwiches de miga y pastelería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 57 y 17"
+ },
+ {
+  "id": "E-00230",
+  "name": "El Hornero (empanadas y pizzas)",
+  "trade": "Casa de comidas",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 7 y 68"
+ },
+ {
+  "id": "E-00231",
+  "name": "Land Plaza La Plata",
+  "trade": "Hotel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 6 N° 572 e/ 43 y 44"
+ },
+ {
+  "id": "E-00232",
+  "name": "Dazzler by Wyndham La Plata",
+  "trade": "Hotel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 54 N° 924 e/ 13 y 14"
+ },
+ {
+  "id": "E-00233",
+  "name": "Hotel Corregidor",
+  "trade": "Hotel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 6 N° 1026 e/ 53 y 54"
+ },
+ {
+  "id": "E-00234",
+  "name": "Days Inn & Suites La Plata",
+  "trade": "Hotel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 51 N° 511 e/ 5 y 6"
+ },
+ {
+  "id": "E-00235",
+  "name": "Amau Hotel",
+  "trade": "Hotel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 51 N° 692 e/ 8 y 9"
+ },
+ {
+  "id": "E-00236",
+  "name": "Hotel Catedral",
+  "trade": "Hotel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 49 N° 965 e/ 14 y 15"
+ },
+ {
+  "id": "E-00237",
+  "name": "Hotel del Sol",
+  "trade": "Hotel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 10 N° 1061 e/ 54 y 55"
+ },
+ {
+  "id": "E-00238",
+  "name": "Hotel San Marco",
+  "trade": "Hotel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 54 N° 523 e/ 5 y 6"
+ },
+ {
+  "id": "E-00239",
+  "name": "Hotel Benevento",
+  "trade": "Hotel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 2 N° 645 esq. Diagonal 80",
+  "lat": -34.9069232,
+  "lng": -57.9492065
+ },
+ {
+  "id": "E-00240",
+  "name": "Hotel City Bell",
+  "trade": "Hotel",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Diagonal 93 N° 173 e/ 13A y 13B"
+ },
+ {
+  "id": "E-00241",
+  "name": "Farmacia Aloy",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "43 N° 439 e/ 3 y 4"
+ },
+ {
+  "id": "E-00242",
+  "name": "Farmacia Del Paseo",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 80 N° 960",
+  "lat": -34.9117247,
+  "lng": -57.9484132
+ },
+ {
+  "id": "E-00243",
+  "name": "Farmacia El Indio",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "10 N° 780"
+ },
+ {
+  "id": "E-00244",
+  "name": "Farmacia La Protectora",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "49 N° 740 e/ 9 y 10"
+ },
+ {
+  "id": "E-00245",
+  "name": "Farmacia Manes",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "49 N° 636 e/ 7 y 8"
+ },
+ {
+  "id": "E-00246",
+  "name": "Farmacia Marsico",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "7 N° 445"
+ },
+ {
+  "id": "E-00247",
+  "name": "Farmacia Elicabe",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "59 N° 443"
+ },
+ {
+  "id": "E-00248",
+  "name": "Farmacia Arakaki",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "467 esq. 19 N° 1294"
+ },
+ {
+  "id": "E-00249",
+  "name": "Farmacia Profarma",
+  "trade": "Farmacia",
+  "locality": "Berisso",
+  "barrio": "Barrio sin confirmar",
+  "address": "159 N° 1185 esq. 14"
+ },
+ {
+  "id": "E-00250",
+  "name": "Farmacia Camperi",
+  "trade": "Farmacia",
+  "locality": "Berisso",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. Montevideo N° 1900",
+  "lat": -34.8733973,
+  "lng": -57.87017659999999
+ },
+ {
+  "id": "E-00251",
+  "name": "Farmacia Berisso",
+  "trade": "Farmacia",
+  "locality": "Berisso",
+  "barrio": "Barrio sin confirmar",
+  "address": "11 N° 2882 e/ 152 y 153"
+ },
+ {
+  "id": "E-00252",
+  "name": "Farmacia Polaska",
+  "trade": "Farmacia",
+  "locality": "Berisso",
+  "barrio": "Barrio sin confirmar",
+  "address": "161 N° 999 esq. 12"
+ },
+ {
+  "id": "E-00253",
+  "name": "Farmacia Gálvez",
+  "trade": "Farmacia",
+  "locality": "Berisso",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. Montevideo e/ 19 y 20"
+ },
+ {
+  "id": "E-00254",
+  "name": "Farmacia Borón",
+  "trade": "Farmacia",
+  "locality": "Ensenada",
+  "barrio": "Barrio sin confirmar",
+  "address": "Horacio Cestino N° 579",
+  "lat": -34.8655318,
+  "lng": -57.9058733
+ },
+ {
+  "id": "E-00255",
+  "name": "Farmacia Borzi",
+  "trade": "Farmacia",
+  "locality": "Ensenada",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 122 e/ 43 y 44"
+ },
+ {
+  "id": "E-00256",
+  "name": "Farmacia Gatelli",
+  "trade": "Farmacia",
+  "locality": "Ensenada",
+  "barrio": "Barrio sin confirmar",
+  "address": "La Merced N° 380",
+  "lat": -34.8584651,
+  "lng": -57.9058726
+ },
+ {
+  "id": "E-00257",
+  "name": "Farmacia Haramboure",
+  "trade": "Farmacia",
+  "locality": "Ensenada",
+  "barrio": "Barrio sin confirmar",
+  "address": "Sidoti N° 500",
+  "lat": -34.8576497,
+  "lng": -57.9084899
+ },
+ {
+  "id": "E-00258",
+  "name": "Farmacia Roux",
+  "trade": "Farmacia",
+  "locality": "Ensenada",
+  "barrio": "Barrio sin confirmar",
+  "address": "La Merced N° 121",
+  "lat": -34.8615833,
+  "lng": -57.9015662
+ },
+ {
+  "id": "E-00259",
+  "name": "Farmacia Suárez",
+  "trade": "Farmacia",
+  "locality": "Ensenada",
+  "barrio": "Barrio sin confirmar",
+  "address": "Jeréz N° 502",
+  "lat": -34.8662411,
+  "lng": -57.9032595
+ },
+ {
+  "id": "E-00260",
+  "name": "Farmacia Italo",
+  "trade": "Farmacia",
+  "locality": "Ensenada",
+  "barrio": "Barrio sin confirmar",
+  "address": "La Merced N° 214",
+  "lat": -34.8606,
+  "lng": -57.9031915
+ },
+ {
+  "id": "E-00261",
+  "name": "Llama Coffee Roasters",
+  "trade": "Cafetería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 3 esq. 51"
+ },
+ {
+  "id": "E-00262",
+  "name": "Café La Bastilla",
+  "trade": "Cafetería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 40 esq. 15"
+ },
+ {
+  "id": "E-00263",
+  "name": "Rosara Cafés del Mundo",
+  "trade": "Cafetería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 57 e/ 13 y 14"
+ },
+ {
+  "id": "E-00264",
+  "name": "Tëofilo Café de Especialidad",
+  "trade": "Cafetería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 3 e/ 48 y 49"
+ },
+ {
+  "id": "E-00265",
+  "name": "Masse Du Marché",
+  "trade": "Cafetería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 51 e/ 5 y 6"
+ },
+ {
+  "id": "E-00266",
+  "name": "Lebrel Panadería",
+  "trade": "Panadería y cafetería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 11 esq. 58"
+ },
+ {
+  "id": "E-00267",
+  "name": "Kopi Café de Especialidad",
+  "trade": "Cafetería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 20 y Av. 51",
+  "lat": -34.9275261,
+  "lng": -57.9624821
+ },
+ {
+  "id": "E-00268",
+  "name": "El Fin Café",
+  "trade": "Cafetería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 59 e/ 11 y 12"
+ },
+ {
+  "id": "E-00269",
+  "name": "Delia Home Bakery",
+  "trade": "Pastelería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 36 N° 579 e/ 6 y 7"
+ },
+ {
+  "id": "E-00270",
+  "name": "Pivot Café",
+  "trade": "Cafetería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 77 N° 695 e/ 8 y Plaza Italia"
+ },
+ {
+  "id": "E-00271",
+  "name": "Patio Café de Especialidad",
+  "trade": "Cafetería",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Calle 13B N° 421 e/ 471 y 472"
+ },
+ {
+  "id": "E-00272",
+  "name": "Teo Pastelería",
+  "trade": "Pastelería",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Calle 14A N° 254 e/ 473 bis y Cantilo"
+ },
+ {
+  "id": "E-00273",
+  "name": "Moro Finca y Fonda",
+  "trade": "Restaurante",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Calle 12 e/ 467 y 470, Club Hípico y Golf"
+ },
+ {
+  "id": "E-00274",
+  "name": "Cucinotto",
+  "trade": "Pizzería",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Calle 14A e/ Cantilo y 473 bis"
+ },
+ {
+  "id": "E-00275",
+  "name": "Heladería Los Hermanos",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Los Hornos",
+  "address": "Calle 137 N° 1456 e/ 62 y 63"
+ },
+ {
+  "id": "E-00276",
+  "name": "Prodan Helados",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 64 N° 700 esq. 9",
+  "lat": -34.9261385,
+  "lng": -57.9388278
+ },
+ {
+  "id": "E-00277",
+  "name": "Mika Helados con Encanto",
+  "trade": "Heladería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Plaza Azcuénaga N° 79",
+  "lat": -34.9222225,
+  "lng": -57.9686669
+ },
+ {
+  "id": "E-00278",
+  "name": "NINI Mayorista",
+  "trade": "Supermercado mayorista",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 520 e/ 23 y 25"
+ },
+ {
+  "id": "E-00279",
+  "name": "Supermayorista Vital",
+  "trade": "Supermercado mayorista",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 520 N° 2650",
+  "lat": -34.9051759,
+  "lng": -57.996887
+ },
+ {
+  "id": "E-00280",
+  "name": "Air Liquide Argentina — Planta Ensenada",
+  "trade": "Industria de gases industriales",
+  "locality": "Ensenada",
+  "barrio": "Barrio sin confirmar",
+  "address": "Vergara km 3,5"
+ },
+ {
+  "id": "E-00281",
+  "name": "Grand Brizo La Plata",
+  "trade": "Hotel 4*",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 51 N° 715 e/ 9 y 10"
+ },
+ {
+  "id": "E-00282",
+  "name": "Howard Johnson La Plata",
+  "trade": "Hotel 4*",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 44 N° 3111 e/ 157 y 158"
+ },
+ {
+  "id": "E-00283",
+  "name": "Via 51 Apart",
+  "trade": "Apart hotel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 51 N° 1162 e/ 18 y 19"
+ },
+ {
+  "id": "E-00284",
+  "name": "Apart Hotel City Bell (Sindicato de Pasteleros)",
+  "trade": "Apart hotel",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Calle 457 e/ 12B y 12A, City Bell",
+  "lat": -34.85936179999999,
+  "lng": -58.0623231
+ },
+ {
+  "id": "E-00285",
+  "name": "Hotel Residencial Avenida",
+  "trade": "Residencial",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 13 N° 1443 esq. 62",
+  "lat": -34.9282284,
+  "lng": -57.94573
+ },
+ {
+  "id": "E-00286",
+  "name": "Hotel Residencial García",
+  "trade": "Residencial",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 2 N° 525 e/ 42 y 43"
+ },
+ {
+  "id": "E-00287",
+  "name": "Hotel Sueños",
+  "trade": "Hotel 2*",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 42 N° 387 e/ 2 y 3"
+ },
+ {
+  "id": "E-00288",
+  "name": "Hotel Saint James",
+  "trade": "Hotel 2*",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 60 N° 377 e/ 2 y 3"
+ },
+ {
+  "id": "E-00289",
+  "name": "Casa Huésped 53",
+  "trade": "B&B",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 53 N° 1132 e/ 17 y 18"
+ },
+ {
+  "id": "E-00290",
+  "name": "El Pampa Hostel",
+  "trade": "Hostel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 42 N° 426 e/ 3 y 4"
+ },
+ {
+  "id": "E-00291",
+  "name": "Quuko Hostel",
+  "trade": "Hostel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 11 N° 1075 e/ 54 y 55"
+ },
+ {
+  "id": "E-00292",
+  "name": "Único Eco Hostel Boutique",
+  "trade": "Hostel",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 4 N° 565 e/ 43 y 44"
+ },
+ {
+  "id": "E-00293",
+  "name": "Ginkgo Hostel",
+  "trade": "Hostel",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 59 N° 1273",
+  "lat": -34.9326228,
+  "lng": -57.9566829
+ },
+ {
+  "id": "E-00294",
+  "name": "Farmacia Gatti",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 80 e/ 1 y 2"
+ },
+ {
+  "id": "E-00295",
+  "name": "Farmacia Oroz",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 4 esq. 38"
+ },
+ {
+  "id": "E-00296",
+  "name": "Farmacia Santa Lucía",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 64 N° 961 esq. 14",
+  "lat": -34.9309576,
+  "lng": -57.9446156
+ },
+ {
+  "id": "E-00297",
+  "name": "Farmacia Internacional",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 3 N° 761",
+  "lat": -34.9096181,
+  "lng": -57.9478729
+ },
+ {
+  "id": "E-00298",
+  "name": "Farmacia San Francisco",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Los Hornos",
+  "address": "Calle 143 N° 768 e/ 47 y 48"
+ },
+ {
+  "id": "E-00299",
+  "name": "Farmacia Agostini",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Camino Centenario y Diagonal 92",
+  "lat": -34.8666753,
+  "lng": -58.04258220000001
+ },
+ {
+  "id": "E-00300",
+  "name": "Farmacia Blanco",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Gonnet",
+  "address": "Calle 489 N° 2069 e/ 15 bis y 16"
+ },
+ {
+  "id": "E-00301",
+  "name": "Farmacia Fernández",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Melchor Romero",
+  "address": "Av. 520 N° 8733 e/ 182 y 182 bis"
+ },
+ {
+  "id": "E-00302",
+  "name": "Farmacia Gally S.C.S.",
+  "trade": "Farmacia",
+  "locality": "Ensenada",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 32 y 124"
+ },
+ {
+  "id": "E-00303",
+  "name": "Farmasec",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 6 esq. 57"
+ },
+ {
+  "id": "E-00304",
+  "name": "Farmacia Walczuk",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Ringuelet / Gonnet",
+  "address": "Camino Gral. Belgrano y 517",
+  "lat": -34.8954716,
+  "lng": -57.99430859999999
+ },
+ {
+  "id": "E-00305",
+  "name": "Farmacia Pasqualli",
+  "trade": "Farmacia",
+  "locality": "La Plata",
+  "barrio": "Villa Elisa",
+  "address": "Camino Gral. Belgrano e/ 416 y 417"
+ },
+ {
+  "id": "E-00306",
+  "name": "Bodegón 7 y 70",
+  "trade": "Parrilla",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 7 N° 1849 e/ 70 y 71"
+ },
+ {
+  "id": "E-00307",
+  "name": "Parrilla Don Clemente",
+  "trade": "Parrilla",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 44 N° 2771 e/ 150 y 151"
+ },
+ {
+  "id": "E-00308",
+  "name": "Parrilla El Retiro",
+  "trade": "Parrilla",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 44 N° 3105 e/ 157 y 158"
+ },
+ {
+  "id": "E-00309",
+  "name": "Los Discos (parrilla)",
+  "trade": "Parrilla",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 48 N° 441 e/ 10 y 11"
+ },
+ {
+  "id": "E-00310",
+  "name": "A Rienda Suelta",
+  "trade": "Parrilla",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 10 N° 456 e/ 41 y Diag. 77"
+ },
+ {
+  "id": "E-00311",
+  "name": "Lo de Jorge",
+  "trade": "Parrilla",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Camino Centenario y 492",
+  "lat": -34.8742059,
+  "lng": -58.02471639999999
+ },
+ {
+  "id": "E-00312",
+  "name": "La Cabrera City Bell",
+  "trade": "Parrilla",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Diag. Jorge Bell y calle 472, City Bell",
+  "lat": -34.8687106,
+  "lng": -58.0456708
+ },
+ {
+  "id": "E-00313",
+  "name": "La Parrillita",
+  "trade": "Parrilla",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 17 y 49"
+ },
+ {
+  "id": "E-00314",
+  "name": "Lo de Edgardo",
+  "trade": "Parrilla",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 71 N° 1115 e/ 17 y 18"
+ },
+ {
+  "id": "E-00315",
+  "name": "Club Atenas (bodegón)",
+  "trade": "Bodegón",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 13 e/ 58 y 59"
+ },
+ {
+  "id": "E-00316",
+  "name": "Club Tacuarí (bodegón)",
+  "trade": "Bodegón",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 64 e/ 18 y 19"
+ },
+ {
+  "id": "E-00317",
+  "name": "El Chaperío",
+  "trade": "Bodegón",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 45 N° 1125 e/ 17 y 18"
+ },
+ {
+  "id": "E-00318",
+  "name": "Urquiza Bodegón",
+  "trade": "Bodegón",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 56 N° 1149 esq. 13",
+  "lat": -34.9281603,
+  "lng": -57.9568651
+ },
+ {
+  "id": "E-00319",
+  "name": "Bodegón Guapo",
+  "trade": "Bodegón",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 49 e/ 10 y 11"
+ },
+ {
+  "id": "E-00320",
+  "name": "Casablanca Bodegón",
+  "trade": "Bodegón",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 11 y 70"
+ },
+ {
+  "id": "E-00321",
+  "name": "La Cantilo (bodegón)",
+  "trade": "Bodegón",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Cantilo N° 245 e/ 13b y 13c, City Bell"
+ },
+ {
+  "id": "E-00322",
+  "name": "La Terraza Bodegón",
+  "trade": "Bodegón",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Camino Gral. Belgrano esq. 505",
+  "lat": -34.8909262,
+  "lng": -58.01393659999999
+ },
+ {
+  "id": "E-00323",
+  "name": "El Ángel Gris",
+  "trade": "Bodegón",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 115 y 39"
+ },
+ {
+  "id": "E-00324",
+  "name": "Ciudad Vieja",
+  "trade": "Bodegón",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 71 N° 1103 esq. 17",
+  "lat": -34.9395357,
+  "lng": -57.93954979999999
+ },
+ {
+  "id": "E-00325",
+  "name": "Gor II",
+  "trade": "Pizzería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 77 esq. 10"
+ },
+ {
+  "id": "E-00326",
+  "name": "Ristorante Jesolo",
+  "trade": "Pizzería y restaurante",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 14 e/ 45 y 46"
+ },
+ {
+  "id": "E-00327",
+  "name": "Pizza Nova",
+  "trade": "Pizzería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 78 esq. 4"
+ },
+ {
+  "id": "E-00328",
+  "name": "Giovanni (Mercado 55)",
+  "trade": "Pizzería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Mercado 55, Av. 1 y 55"
+ },
+ {
+  "id": "E-00329",
+  "name": "Buena Vista (pizzería)",
+  "trade": "Pizzería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 51 e/ 18 y 19"
+ },
+ {
+  "id": "E-00330",
+  "name": "Pizzería Bacci",
+  "trade": "Pizzería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 79 e/ 1 y 2"
+ },
+ {
+  "id": "E-00331",
+  "name": "Abra Maestro",
+  "trade": "Pizzería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 14 esq. 42"
+ },
+ {
+  "id": "E-00332",
+  "name": "Loco Ponte",
+  "trade": "Pizzería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 18 esq. 70"
+ },
+ {
+  "id": "E-00333",
+  "name": "Pasillo (pizzería)",
+  "trade": "Pizzería (3 locales)",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diag. 74 e/ 49 y 50 / Av. 44 N° 1101 esq. 17 / Av. 51 N° 496 e/ 4 y 5"
+ },
+ {
+  "id": "E-00334",
+  "name": "Campania (pizzería)",
+  "trade": "Pizzería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 73 N° 2310 esq. 45",
+  "lat": -34.9220559,
+  "lng": -57.965841
+ },
+ {
+  "id": "E-00335",
+  "name": "Nápoles Al Paso",
+  "trade": "Pizzería (2 locales)",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 19 esq. 57 / Diag. 74 esq. 115"
+ },
+ {
+  "id": "E-00336",
+  "name": "GorDough New York Style Pizza",
+  "trade": "Pizzería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 48 N° 407 e/ 3 y 4"
+ },
+ {
+  "id": "E-00337",
+  "name": "Hells Pizza",
+  "trade": "Pizzería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 10 N° 810 e/ 48 y 49"
+ },
+ {
+  "id": "E-00338",
+  "name": "Balvanera (pizzería)",
+  "trade": "Pizzería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 74 N° 1624 e/ 49 y 50"
+ },
+ {
+  "id": "E-00339",
+  "name": "Ostaria Valtellinese",
+  "trade": "Restaurante de autor",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 47 e/ 14 y 15"
+ },
+ {
+  "id": "E-00340",
+  "name": "Akari Sushi Bar",
+  "trade": "Restaurante de autor",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diag. 74 e/ 10 y 48",
+  "lat": -34.9164494,
+  "lng": -57.9542604
+ },
+ {
+  "id": "E-00341",
+  "name": "Restaurante Don Quijote",
+  "trade": "Restaurante",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 12 N° 345",
+  "lat": -34.9112673,
+  "lng": -57.9663274
+ },
+ {
+  "id": "E-00342",
+  "name": "KOI Dumplings",
+  "trade": "Restaurante de autor",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 22 N° 899 esq. 50",
+  "lat": -34.9289446,
+  "lng": -57.96538709999999
+ },
+ {
+  "id": "E-00343",
+  "name": "Ara Discos y Fuegos",
+  "trade": "Restaurante de autor",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 50 e/ 9 y 10"
+ },
+ {
+  "id": "E-00344",
+  "name": "La Bodeguita",
+  "trade": "Restaurante de autor",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 73 esq. 49"
+ },
+ {
+  "id": "E-00345",
+  "name": "Mezzogiorno",
+  "trade": "Restaurante de autor",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 5 e/ 53 y 54"
+ },
+ {
+  "id": "E-00346",
+  "name": "La Trattoria Cucina Café",
+  "trade": "Restaurante de autor",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 10 esq. 47"
+ },
+ {
+  "id": "E-00347",
+  "name": "Paesano Rosso",
+  "trade": "Restaurante de autor",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 51 N° 449",
+  "lat": -34.9124042,
+  "lng": -57.94605290000001
+ },
+ {
+  "id": "E-00348",
+  "name": "Civetta Rossa",
+  "trade": "Restaurante de autor",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diagonal 74 N° 2228",
+  "lat": -34.9291232,
+  "lng": -57.9538631
+ },
+ {
+  "id": "E-00349",
+  "name": "Casa Matilda",
+  "trade": "Restaurante de autor",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 11 N° 593 e/ 43 y 44"
+ },
+ {
+  "id": "E-00350",
+  "name": "Restaurante y Cervecería Alemana",
+  "trade": "Cervecería y restaurante",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 10 esq. 57"
+ },
+ {
+  "id": "E-00351",
+  "name": "Estación Growler",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 7 esq. 61"
+ },
+ {
+  "id": "E-00352",
+  "name": "Bye Henry 44",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 44 e/ 17 y 18"
+ },
+ {
+  "id": "E-00353",
+  "name": "Bar Ámsterdam 66",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 5 esq. 66"
+ },
+ {
+  "id": "E-00354",
+  "name": "Cervecería Laurus",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 18 N° 977 e/ 51 y 53"
+ },
+ {
+  "id": "E-00355",
+  "name": "Cinco Sabios",
+  "trade": "Cervecería artesanal (2 locales)",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 13 e/ 64 y 65 / Av. 19 esq. 55"
+ },
+ {
+  "id": "E-00356",
+  "name": "Antares La Plata",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 18 y Av. 44",
+  "lat": -34.9209343,
+  "lng": -57.9666016
+ },
+ {
+  "id": "E-00357",
+  "name": "Cheverry",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 46 e/ 9 y 10"
+ },
+ {
+  "id": "E-00358",
+  "name": "El Botellón",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diag. 74 N° 1301 esq. 8",
+  "lat": -34.9125252,
+  "lng": -57.9554124
+ },
+ {
+  "id": "E-00359",
+  "name": "Baum",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diag. 74 N° 1444 e/ 9 y 47"
+ },
+ {
+  "id": "E-00360",
+  "name": "Wild Hops",
+  "trade": "Cervecería artesanal (2 locales)",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diag. 74 N° 1516 e/ 47 y 48 / Calle 61 N° 646 esq. 8"
+ },
+ {
+  "id": "E-00361",
+  "name": "Las Artes (cervecería)",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 7 N° 1278 e/ 58 y 59"
+ },
+ {
+  "id": "E-00362",
+  "name": "Rabieta",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 53 N° 704",
+  "lat": -34.9183634,
+  "lng": -57.94986110000001
+ },
+ {
+  "id": "E-00363",
+  "name": "Futer",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 47 N° 797 esq. 11",
+  "lat": -34.9165357,
+  "lng": -57.9562189
+ },
+ {
+  "id": "E-00364",
+  "name": "Temple (cervecería)",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diag. 74 N° 1494 e/ 9 y 10"
+ },
+ {
+  "id": "E-00365",
+  "name": "Gluck",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 13 N° 708 esq. 46",
+  "lat": -34.9178584,
+  "lng": -57.95889500000001
+ },
+ {
+  "id": "E-00366",
+  "name": "Fisher (cervecería)",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 51 N° 1196 e/ 18 y 19"
+ },
+ {
+  "id": "E-00367",
+  "name": "Molly's",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 53 N° 324",
+  "lat": -34.91133689999999,
+  "lng": -57.9419984
+ },
+ {
+  "id": "E-00368",
+  "name": "Casa Quilmes La Plata",
+  "trade": "Cervecería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 53 N° 538 e/ 5 y 6"
+ },
+ {
+  "id": "E-00369",
+  "name": "El Círculo (cervecería)",
+  "trade": "Cervecería artesanal",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 53 esq. 6"
+ },
+ {
+  "id": "E-00370",
+  "name": "Berni Bodegón Cervecero",
+  "trade": "Cervecería y bodegón",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 8 N° 1386 e/ 60 y 61"
+ },
+ {
+  "id": "E-00371",
+  "name": "Casa Dionisio",
+  "trade": "Vinoteca",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 11 e/ 47 y 48"
+ },
+ {
+  "id": "E-00372",
+  "name": "Vinoteca Brindo x Vos",
+  "trade": "Vinoteca",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Diag. 73 e/ 36 y 37"
+ },
+ {
+  "id": "E-00373",
+  "name": "El Decanter Vinoteca",
+  "trade": "Vinoteca",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 45 N° 1125 e/ 17 y 18"
+ },
+ {
+  "id": "E-00374",
+  "name": "GoldenWine",
+  "trade": "Vinoteca",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 44 e/ 15 y 16"
+ },
+ {
+  "id": "E-00375",
+  "name": "Vinoteca Assemblage",
+  "trade": "Vinoteca",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 10 e/ 59 y 60"
+ },
+ {
+  "id": "E-00376",
+  "name": "Café Martínez La Plata",
+  "trade": "Cafetería (cadena, 2 locales)",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 50 N° 488 y Diag. 74 / Calle 50 N° 484 e/ 4 y 5"
+ },
+ {
+  "id": "E-00377",
+  "name": "Le Pain Quotidien",
+  "trade": "Cafetería y panadería (3 locales)",
+  "locality": "La Plata",
+  "barrio": "City Bell",
+  "address": "Calle 50 N° 474 e/ 4 y 5 / Calle 50 N° 707 e/ 9 y 10 / Cantilo N° 311, City Bell"
+ },
+ {
+  "id": "E-00378",
+  "name": "Pot (cafetería)",
+  "trade": "Cafetería (3 locales)",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 50 N° 469 e/ 4 y 5 / Calle 49 N° 707 e/ 9 y 10 / Calle 12 N° 1266 e/ 58 y 59"
+ },
+ {
+  "id": "E-00379",
+  "name": "Mumi's Pâtisserie",
+  "trade": "Pastelería (3 locales)",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 46 N° 780 e/ 10 y 11 / Calle 50 N° 761 / Calle 14 N° 554"
+ },
+ {
+  "id": "E-00380",
+  "name": "Matilde Bakery",
+  "trade": "Pastelería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 13 N° 1146 e/ 55 y 56"
+ },
+ {
+  "id": "E-00381",
+  "name": "La Metalúrgica LTDA",
+  "trade": "Construcciones metalúrgicas",
+  "locality": "La Plata",
+  "barrio": "Melchor Romero",
+  "address": "Calle 186 N° 1025",
+  "lat": -34.9645465,
+  "lng": -58.06522529999999
+ },
+ {
+  "id": "E-00382",
+  "name": "Herrería Moderna",
+  "trade": "Herrería y carpintería metálica",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Calle 55 N° 1657 e/ 28 y 29"
+ },
+ {
+  "id": "E-00383",
+  "name": "Metalúrgica Promet",
+  "trade": "Metalúrgica",
+  "locality": "La Plata",
+  "barrio": "San Carlos",
+  "address": "Calle 43 e/ 148 y 149"
+ },
+ {
+  "id": "E-00384",
+  "name": "Producciones Metalúrgicas SRL",
+  "trade": "Metalúrgica",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 44 N° 2375"
+ },
+ {
+  "id": "E-00385",
+  "name": "Baukraft",
+  "trade": "Materiales y tecnología para construcción",
+  "locality": "La Plata",
+  "barrio": "Tolosa",
+  "address": "Av. 520 N° 1595 esq. 11",
+  "lat": -34.8938049,
+  "lng": -57.98667699999999
+ },
+ {
+  "id": "E-00386",
+  "name": "Materiales Fernández",
+  "trade": "Corralón de materiales",
+  "locality": "La Plata",
+  "barrio": "Tolosa",
+  "address": "Av. 520 N° 1428 e/ 9 y 10"
+ },
+ {
+  "id": "E-00387",
+  "name": "Ferretería La Plata",
+  "trade": "Ferretería",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Plaza H. Yrigoyen 78 (19 y 60)",
+  "lat": -34.9324106,
+  "lng": -57.9550171
+ },
+ {
+  "id": "E-00388",
+  "name": "Artemagra",
+  "trade": "Mármoles y revestimientos",
+  "locality": "La Plata",
+  "barrio": "Casco urbano",
+  "address": "Av. 72 N° 1776 e/ 30 y 31"
+ },
+ {
+  "id": "E-00389",
+  "name": "Rapaco SRL",
+  "trade": "Zinguería",
+  "locality": "La Plata",
+  "barrio": "José Hernández",
+  "address": "Calle 30 N° 2426 e/ 507 y 508",
+  "lat": -34.9016434,
+  "lng": -58.02021490000001
+ },
+ {
+  "id": "E-00390",
+  "name": "Cerámicos La Plata",
+  "trade": "Cerámicos y revestimientos",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 122 N° 1150",
+  "lat": -34.9046822,
+  "lng": -57.9301256
+ },
+ {
+  "id": "E-00391",
+  "name": "Industria Metalúrgica La Plata SA",
+  "trade": "Tornería y metalurgia",
+  "locality": "La Plata",
+  "barrio": "Los Hornos",
+  "address": "Av. 66 N° 2679",
+  "lat": -34.9653462,
+  "lng": -57.9781789
+ },
+ {
+  "id": "E-00392",
+  "name": "Soluciones Metálicas",
+  "trade": "Metalúrgica",
+  "locality": "La Plata",
+  "barrio": "Los Hornos",
+  "address": "Av. 44 N° 2494 esq. 145",
+  "lat": -34.946719,
+  "lng": -57.9944728
+ },
+ {
+  "id": "E-00393",
+  "name": "La Plata Durlock",
+  "trade": "Materiales construcción en seco",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 12 N° 1887",
+  "lat": -34.9346863,
+  "lng": -57.9346543
+ },
+ {
+  "id": "E-00394",
+  "name": "ION Diseño Industrial",
+  "trade": "Diseño y mecanizado industrial",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 517 N° 2140 e/ 16 y 17"
+ },
+ {
+  "id": "E-00395",
+  "name": "Glaucus Perfiles",
+  "trade": "Fabricación de perfiles",
+  "locality": "La Plata",
+  "barrio": "Abasto",
+  "address": "Parque Industrial 2, Ruta 2 km 50"
+ },
+ {
+  "id": "E-00396",
+  "name": "Laboratorios Plásticos",
+  "trade": "Industria plástica",
+  "locality": "La Plata",
+  "barrio": "Área Productiva",
+  "address": "Av. 520 N° 10499",
+  "lat": -34.9771341,
+  "lng": -58.0779477
+ },
+ {
+  "id": "E-00397",
+  "name": "ARDTEC SRL",
+  "trade": "Química industrial",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 2 N° 1829",
+  "lat": -34.9244297,
+  "lng": -57.9257364
+ },
+ {
+  "id": "E-00398",
+  "name": "CEDAM",
+  "trade": "Industria eléctrica",
+  "locality": "La Plata",
+  "barrio": "Abasto",
+  "address": "Parque Industrial La Plata, Ruta 2 km 55, calle 519 y 237"
+ },
+ {
+  "id": "E-00399",
+  "name": "CAISA - Compañía de Aplicaciones Industriales",
+  "trade": "Aplicaciones industriales",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 121 N° 273",
+  "lat": -34.8926239,
+  "lng": -57.9490212
+ },
+ {
+  "id": "E-00400",
+  "name": "Cingolani Automotores",
+  "trade": "Concesionaria de autos",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Av. 32 N° 1304 e/ 21 y 22"
+ },
+ {
+  "id": "E-00401",
+  "name": "Galia Peugeot",
+  "trade": "Concesionaria Peugeot",
+  "locality": "La Plata",
+  "barrio": "Centro",
+  "address": "Calle 49 N° 690",
+  "lat": -34.9161455,
+  "lng": -57.9522881
+ },
+ {
+  "id": "E-00402",
+  "name": "Albano Cozzuol",
+  "trade": "Industria plástica y metalúrgica",
+  "locality": "La Plata",
+  "barrio": "Ringuelet",
+  "address": "Calle 518, Ringuelet",
+  "lat": -34.8896404,
+  "lng": -57.9859088
+ },
+ {
+  "id": "E-00403",
+  "name": "Motorplat SA (Renault)",
+  "trade": "Concesionaria Renault",
+  "locality": "La Plata",
+  "barrio": "Barrio sin confirmar",
+  "address": "Calle 7 N° 1565",
+  "lat": -34.9247438,
+  "lng": -57.9367558
+ },
+ {
+  "id": "E-00404",
+  "name": "Autohaus SA (Volkswagen)",
+  "trade": "Concesionaria Volkswagen",
+  "locality": "La Plata",
+  "barrio": "Centro",
+  "address": "Calle 49 N° 770",
+  "lat": -34.9176417,
+  "lng": -57.9536838
+ }
+]
