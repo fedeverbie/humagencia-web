@@ -70,3 +70,7 @@ located.forEach((company,i)=>{
   marker.onclick=()=>selectCompany(company);
   marker.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectCompany(company);}};
 });
+
+const fichaId = new URLSearchParams(location.search).get('comercio');
+const fichaInicial = directory.find(company => company.id === fichaId);
+if (fichaInicial) selectCompany(fichaInicial);
