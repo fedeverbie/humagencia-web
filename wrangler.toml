@@ -1,5 +1,6 @@
 # Configuración de Cloudflare Pages (producción en main; [env.preview] para ramas).
-# Solo agrega la base de la Autopista a las Functions de /autopista/api/*.
+# Bases: AUTOPISTA_DB (Functions de /autopista/api/*) y EMPRESAS_DB (Functions de /piloto/api/*,
+# compra de acceso a CV). Secreto CV_KEY para cifrar CV: se carga en el panel de Cloudflare, nunca acá.
 # No usa ni conoce la base humagencia-score.
 name = "humagencia-web"
 pages_build_output_dir = "."
@@ -18,6 +19,11 @@ binding = "AUTOPISTA_DB"
 database_name = "humagencia-autopista"
 database_id = "a13baab4-9018-44b0-b094-4488b4d4271a"
 
+[[d1_databases]]
+binding = "EMPRESAS_DB"
+database_name = "humagencia-empresas"
+database_id = "067fcb17-905e-4f28-ba4c-8cd8e97186dd"
+
 [env.preview.vars]
 APP_ORIGIN = "https://autopista-avisos.humagencia-web.pages.dev"
 ACCESS_ENABLED = "true"
@@ -30,3 +36,5 @@ MAIL_DAILY_BUDGET = "50"
 binding = "AUTOPISTA_DB"
 database_name = "humagencia-autopista"
 database_id = "a13baab4-9018-44b0-b094-4488b4d4271a"
+
+# Vistas previas de ramas: SIN EMPRESAS_DB a propósito, para que nunca escriban en la base real de compras.

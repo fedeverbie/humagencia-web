@@ -24,6 +24,7 @@ function selectCompany(company) {
   else el('ubicacion').textContent+=' · Ubicación en el mapa pendiente de verificación.';
   el('rubro').textContent='Rubro relevado · '+company.trade;
   el('volver').focus();
+  document.dispatchEvent(new CustomEvent('hag:ficha',{detail:company}));
 }
 function showLetter(letter) {
   const companies=directory.filter(c=>first(c.name)===letter);

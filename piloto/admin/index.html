@@ -1,0 +1,15 @@
+<!doctype html><html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administración · Buscá personal · HumAgencIA</title>
+<link rel="stylesheet" href="../estilos.css">
+<header><a href="/piloto/">HumAgencIA</a><h1>Administración de compras de CV</h1><p>Solo para Federico. Nada de esta página es público.</p></header>
+<main>
+<form id="ingreso"><label>Clave de administración <input id="clave" type="password" autocomplete="current-password" required></label><button>Ingresar</button><p id="ingresoError" class="aviso" hidden role="alert"></p></form>
+<div id="panel" hidden>
+<p><button type="button" id="salir">Salir</button> <button type="button" id="recargar">Actualizar</button></p>
+<section><h2>Estado de la venta</h2><ul id="estado"></ul></section>
+<section><h2>Precio y medio de pago</h2><p class="nota">Sin precio no se puede comprar ningún perfil. Los datos de transferencia se muestran solo a un comercio identificado que ya generó una orden.</p>
+<form id="config"><label>Precio por CV (ARS, número entero) <input id="precio" inputmode="numeric" pattern="[0-9]*"></label><label>Titular de la cuenta <input id="titular" maxlength="80"></label><label>Alias <input id="alias" maxlength="40"></label><label>CBU (22 dígitos) <input id="cbu" inputmode="numeric" maxlength="22"></label><button>Guardar</button> <span id="configOk" aria-live="polite"></span></form></section>
+<section><h2>Órdenes</h2><p class="nota">Marcá «Acreditada» solo después de ver el dinero acreditado en la cuenta. Un comprobante no alcanza.</p><table><thead><tr><th>Orden</th><th>Comercio</th><th>Perfil</th><th>Monto</th><th>Estado</th><th></th></tr></thead><tbody id="ordenes"></tbody></table></section>
+<section><h2>Códigos de comercio</h2><form id="nuevoAcceso"><label>Comercio del directorio <input id="buscaComercio" list="comercios" placeholder="Escribí el nombre" required></label><datalist id="comercios"></datalist><button>Generar código</button></form><p id="codigoNuevo" class="ok" hidden role="status"></p><table><thead><tr><th>Comercio</th><th>Creado</th><th>Estado</th><th></th></tr></thead><tbody id="accesos"></tbody></table></section>
+<section><h2>Perfiles autorizados</h2><p class="nota">Solo registros con el permiso vigente desde el 17/11/2026. Para ponerlos a la venta, cargá el CV original: se guarda cifrado.</p><table><thead><tr><th>Perfil</th><th>Registro</th><th>Tarea y zona</th><th>CV</th><th></th></tr></thead><tbody id="candidatos"></tbody></table></section>
+<section><h2>Avisos</h2><ul id="avisos"></ul></section>
+</div></main><script type="module" src="./admin.js"></script></html>
