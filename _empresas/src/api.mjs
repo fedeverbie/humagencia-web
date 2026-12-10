@@ -1,3 +1,4 @@
+import { paquetes } from './paquetes.mjs';
 // HumagencIA — «Buscá personal cerca de tu comercio»: compra de acceso a un CV individual.
 //
 // Reglas que este módulo hace cumplir en el SERVIDOR, en cada pedido:
@@ -230,14 +231,15 @@ async function descargarCV(env, db, ses, codigo) {
   if (!PERFIL_RE.test(codigo)) return err('PERFIL_INVALIDO', 404);
   const comercio = ses.acceso.comercio_id;
   const permiso = await db.prepare('SELECT p.orden_id FROM emp_permisos_cv p JOIN emp_ordenes o ON o.id=p.orden_id WHERE p.comercio_id=? AND p.candidato=? AND p.revocado IS NULL AND o.estado=\'acreditada\'').bind(comercio, codigo).first();
-  if (!permiso) return err('SIN_ACCESO', 403);
+  const paquete = !permiso && env.PAQUETES_ACTIVOS === '1' && await db.prepare("SELECT emp_paquetes.id AS orden_id FROM emp_paquetes, json_each(emp_paquetes.perfiles) item WHERE comercio=? AND estado='acreditada' AND item.value=? LIMIT 1").bind(comercio,codigo).first();
+  if (!permiso && !paquete) return err('SIN_ACCESO', 403);
   const c = await db.prepare('SELECT autorizacion FROM emp_candidatos WHERE codigo=?').bind(codigo).first();
   if (!c || c.autorizacion !== 'vigente') return err('AUTORIZACION_NO_VIGENTE', 403);
   const row = await db.prepare('SELECT * FROM emp_cv WHERE codigo=?').bind(codigo).first();
   if (!row) return err('CV_NO_DISPONIBLE', 409);
   const plain = await descifrar(env, codigo, row);
   if (!plain) return err('CV_NO_DISPONIBLE', 409);
-  await auditar(db, 'empresa:' + comercio, 'cv_descargado', codigo + ' ' + permiso.orden_id);
+  await auditar(db, 'empresa:' + comercio, 'cv_descargado', codigo + ' ' + (permiso || paquete).orden_id);
   return new Response(plain, { headers: { 'Content-Type': row.tipo, 'Content-Disposition': `attachment; filename="CV-${codigo}.${row.extension}"`, 'Cache-Control': 'no-store, private', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff' } });
 }
 
@@ -264,6 +266,16 @@ async function acreditar(env, db, id, nota) {
   ]);
   const correo = await avisar(env, db, 'orden_acreditada', `Orden ${id} acreditada (ARS ${o.precio}). Comercio: ${o.comercio_nombre} (${o.comercio_id}). Acceso habilitado: CV del perfil ${o.candidato}, solo para ese comercio.`, 'orden-acreditada-' + id);
   return json({ orden: id, estado: 'acreditada', acceso: { comercio: o.comercio_id, perfil: o.candidato }, aviso: correo });
+}
+
+async function procesarPaquete(req,env,db,path,comercio) {
+  return paquetes({req,env,db,path,comercio,body:()=>leerJSON(req),transferencia:transferencia(await config(db)),
+    cvDisponible:async codigo=>{
+      const v=await candidatoVendible(env,db,codigo);
+      if(!v.ok || !v.c.ref_envio || v.c.autorizacion_texto !== AUTORIZACION_TEXTO || !(Date.parse(v.c.autorizacion_fecha)<=Date.now()))return false;
+      const row=await db.prepare('SELECT * FROM emp_cv WHERE codigo=?').bind(codigo).first();
+      return !!(row && await descifrar(env,codigo,row));
+    }});
 }
 
 async function admin(env, db, req, url, path) {
@@ -405,16 +417,18 @@ export async function handle(req, env) {
     }
     if (path.startsWith('admin/')) {
       if (!(await sesion(req, db, 'admin'))) return err('SIN_SESION', 401);
+      if(path==='admin/paquetes'||path.startsWith('admin/paquetes/'))return procesarPaquete(req,env,db,path,null);
       return await admin(env, db, req, url, path);
     }
     if (path.startsWith('empresa/')) {
       const ses = await sesion(req, db, 'empresa');
       if (!ses) return err('SIN_SESION', 401);
-      if (path === 'empresa/sesion') return json({ comercio: { id: ses.acceso.comercio_id, nombre: ses.acceso.comercio_nombre } });
+      if(path==='empresa/paquetes'||path.startsWith('empresa/paquetes/'))return procesarPaquete(req,env,db,path,ses.acceso.comercio_id);
+      if (path === 'empresa/sesion') return json({ comercio: { id: ses.acceso.comercio_id, nombre: ses.acceso.comercio_nombre, paquetes: env.PAQUETES_ACTIVOS==='1' } });
       if (path === 'empresa/tarjetas' && req.method === 'GET') return await tarjetas(env, db, ses, url);
       let m;
       if ((m = path.match(/^empresa\/tarjetas\/([A-Z0-9-]{1,12})$/)) && req.method === 'GET') return await detalle(env, db, ses, m[1]);
-      if ((m = path.match(/^empresa\/tarjetas\/([A-Z0-9-]{1,12})\/orden$/)) && req.method === 'POST') return await crearOrden(env, db, ses, m[1]);
+      if ((m = path.match(/^empresa\/tarjetas\/([A-Z0-9-]{1,12})\/orden$/)) && req.method === 'POST') return env.PAQUETES_ACTIVOS==='1'?err('USAR_PAQUETE',409):await crearOrden(env, db, ses, m[1]);
       if ((m = path.match(/^empresa\/cv\/([A-Z0-9-]{1,12})$/)) && req.method === 'GET') return await descargarCV(env, db, ses, m[1]);
       if (path === 'empresa/ordenes' && req.method === 'GET') {
         const { results } = await db.prepare('SELECT id, candidato AS perfil, precio, estado, creada, actualizada FROM emp_ordenes WHERE comercio_id=? ORDER BY creada DESC LIMIT 100').bind(ses.acceso.comercio_id).all();

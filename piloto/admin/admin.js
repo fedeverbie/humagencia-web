@@ -28,6 +28,7 @@ async function cargar() {
   if (r.status !== 200) { $('ingreso').hidden = false; $('panel').hidden = true; return; }
   $('ingreso').hidden = true; $('panel').hidden = false;
   const d = r.data;
+  await paquetesPendientes();
   const vendibles = d.candidatos.filter((c) => c.autorizacion === 'vigente' && c.cv_bytes).length;
   $('estado').replaceChildren(
     n('li', d.config.precio ? 'Precio: ' + pesos(d.config.precio) : 'Precio: sin definir (no se puede comprar)'),
@@ -94,3 +95,25 @@ $('nuevoAcceso').addEventListener('submit', async (e) => {
   cargar();
 });
 cargar();
+
+async function paquetesPendientes(){
+  const res=await api('admin/paquetes');
+  if(res.status!==200)return;
+  const box=$('paquetesAdmin')||n('section',null,{id:'paquetesAdmin'});
+  $('panel').append(box);box.replaceChildren(n('h3','Paquetes de CV'));
+  for(const o of res.data.ordenes){
+    const row=n('p',o.id+' · '+o.comercio+' · '+pesos(o.precio)+' · '+o.medio+' · '+o.estado+' ');
+    if(o.estado==='pendiente')row.append(boton(o.medio==='mercadopago'?'Consultar acreditación en Mercado Pago':'Confirmar ingreso bancario',async()=>{
+      let body={};
+      if(o.medio==='transferencia'){
+        if(!confirm('¿Verificaste en la cuenta receptora el ingreso de ARS 10.000 correspondiente a esta orden y comercio?'))return;
+        const referencia=prompt('Referencia única del movimiento acreditado en el banco');
+        if(!referencia)return;
+        body={confirmo:'ACREDITADA_EN_BANCO',importe:10000,moneda:'ARS',comercio:o.comercio,referencia};
+      }
+      const r=await post('admin/paquetes/'+o.id,body);
+      if(r.data.estado==='acreditada')cargar();else row.append(' Revisar acreditación, destino y autorización antes de entregar.');
+    }));
+    box.append(row);
+  }
+}

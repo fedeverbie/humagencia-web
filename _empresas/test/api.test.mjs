@@ -114,3 +114,84 @@ test('el CV queda cifrado en la base y no hay rutas públicas de datos', async (
   const e = await s.pedir('anon', 'estado');
   assert.deepEqual(Object.keys(e.data).sort(), ['compraConfigurada', 'empresas']);
 });
+
+test('paquete: total fijo, sesión, selección, conciliación bancaria y entrega aislada',async()=>{
+  const s=await sistema();
+  const {codigo}=await preparar(s);
+  const req=(who,path,b)=>s.pedir(who,path,{body:b});
+  await req('e','empresa/ingresar',{codigo,comercio:'E-00001'});
+  const path='empresa/paquetes';
+  const b={medio:'transferencia',perfiles:['P-AAAAAA'],precio:1};
+  assert.equal((await req('anon',path,b)).status,401);
+  assert.equal((await req('e',path,b)).status,503);
+  s.db.sql.exec(readFileSync(new URL('../migrations/0002_paquetes.sql',import.meta.url),'utf8'));
+  s.env.PAQUETES_ACTIVOS='1';
+  const {AUTORIZACION_TEXTO}=await import('../src/api.mjs');
+  s.db.sql.prepare('UPDATE emp_candidatos SET autorizacion_texto=?').run(AUTORIZACION_TEXTO);
+  assert.equal((await req('e',path,b)).status,409);
+  s.env.TRANSFERENCIA_DESTINO_VERIFICADO=JSON.stringify({titular:'Federico Prueba',alias:'humagencia.prueba',cbu:''});
+  assert.equal((await req('e',path,{...b,perfiles:Array(4).fill('P-AAAAAA')})).status,400);
+  const o=(await req('e',path,b)).data;
+  assert.equal(o.importe,10000);
+  assert.equal((await req('e',path,b)).data.id,o.id);
+  assert.equal((await req('e',path+'/'+o.id,{comprobante:true})).status,409);
+  const admin='admin/paquetes/'+o.id;
+  const banco={confirmo:'ACREDITADA_EN_BANCO',importe:10000,moneda:'ARS',comercio:'E-00001',referencia:'MOV-TEST-0001'};
+  assert.equal((await req('e',admin,banco)).status,401);
+  assert.equal((await req('fede',admin,{...banco,importe:1})).status,409);
+  assert.equal((await req('fede',admin,banco)).data.estado,'acreditada');
+  assert.equal((await s.pedir('e','empresa/cv/P-AAAAAA')).status,200);
+  assert.equal((await s.pedir('e','empresa/cv/P-BBBBBB')).status,403);
+  await req('fede','admin/candidatos/P-AAAAAA/revocar',{});
+  assert.equal((await s.pedir('e','empresa/cv/P-AAAAAA')).status,403);
+  assert.equal(s.db.sql.prepare("SELECT count(*) AS n FROM emp_avisos WHERE tipo='paquete_acreditado'").get().n,1);
+});
+
+test('Mercado Pago: requiere acreditación real íntegra en la cuenta y orden correctas',async()=>{
+  const {verificaPago}=await import('../src/paquetes.mjs');
+  const orden={id:'orden',comercio:'E-00001',destino:'123'};
+  const pago={status:'approved',status_detail:'accredited',live_mode:true,collector_id:123,external_reference:'orden',metadata:{comercio:'E-00001'},currency_id:'ARS',transaction_amount:10000,transaction_amount_refunded:0};
+  assert.equal(verificaPago(pago,orden),true);
+  for(const cambio of [{status:'pending'},{status_detail:'pending'},{live_mode:false},{collector_id:456},{external_reference:'otra'},{metadata:{}},{currency_id:'USD'},{transaction_amount:1},{transaction_amount_refunded:10000}]){
+    assert.equal(verificaPago({...pago,...cambio},orden),false);
+  }
+});
+
+test('checkout MP: dos CV elegidos, total fijo, reconsulta al proveedor y entrega solo al comercio pagador',async(t)=>{
+  const s=await sistema();
+  const {codigo,cv}=await preparar(s);
+  const post=(who,path,b)=>s.pedir(who,path,{body:b});
+  const otro=(await post('fede','admin/accesos',{comercio:'E-00002'})).data.codigo;
+  await post('e','empresa/ingresar',{codigo,comercio:'E-00001'});
+  await post('otro','empresa/ingresar',{codigo:otro,comercio:'E-00002'});
+  await s.pedir('fede','admin/candidatos/P-BBBBBB/cv?ext=pdf',{raw:cv});
+  s.db.sql.exec(readFileSync(new URL('../migrations/0002_paquetes.sql',import.meta.url),'utf8'));
+  const {AUTORIZACION_TEXTO}=await import('../src/api.mjs');
+  s.db.sql.prepare('UPDATE emp_candidatos SET autorizacion_texto=?').run(AUTORIZACION_TEXTO);
+  Object.assign(s.env,{PAQUETES_ACTIVOS:'1',MP_ACCESS_TOKEN:'prueba-local',MP_COLLECTOR_ID:'91'});
+  let preference,acreditado=false;
+  t.mock.method(globalThis,'fetch',async(url,opt)=>{
+    const path=new URL(url).pathname;
+    if(path==='/users/me')return Response.json({id:91});
+    if(path==='/checkout/preferences'){
+      preference=JSON.parse(opt.body);
+      return Response.json({collector_id:91,init_point:'https://www.mercadopago.com.ar/checkout/test'});
+    }
+    if(path==='/v1/payments/search')return Response.json({results:[{id:12345}]});
+    assert.equal(path,'/v1/payments/12345');
+    return Response.json({id:12345,status:acreditado?'approved':'pending',status_detail:'accredited',live_mode:true,
+      metadata:preference.metadata,collector_id:91,external_reference:preference.external_reference,currency_id:'ARS',
+      transaction_amount:10000,transaction_amount_refunded:0});
+  });
+  const o=(await post('e','empresa/paquetes',{medio:'mercadopago',perfiles:['P-AAAAAA','P-BBBBBB']})).data;
+  assert.equal(preference.items[0].unit_price,10000);assert.equal(preference.items[0].quantity,1);
+  const path='empresa/paquetes/'+o.id;
+  assert.equal((await post('e',path,{status:'approved'})).status,409);
+  assert.equal((await post('otro',path,{})).status,404);
+  acreditado=true;
+  assert.equal((await post('e',path,{})).data.estado,'acreditada');
+  for(const id of ['P-AAAAAA','P-BBBBBB']){
+    assert.equal((await s.pedir('e','empresa/cv/'+id)).status,200);
+    assert.equal((await s.pedir('otro','empresa/cv/'+id)).status,403);
+  }
+});

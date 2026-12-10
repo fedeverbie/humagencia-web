@@ -58,3 +58,11 @@ if (p.action === 'notify-admin') {
 }
 ```
 El destinatario queda fijo en el script: el servidor nunca elige a quién se envía. El texto no incluye CV ni datos del candidato.
+
+### Paquete comercial de ARS 10.000
+
+La rama agrega un paquete de uno a tres perfiles seleccionados al flujo autenticado de /piloto/. La migración 0002_paquetes.sql corresponde únicamente al binding EMPRESAS_DB. Las órdenes previas conservan su circuito. Cada orden nueva y cada acreditación aparecen en el panel administrativo. La conciliación de Mercado Pago se solicita desde Mis órdenes o desde administración y consulta la API de pagos con la referencia única de la orden. La vuelta del checkout no concede permisos.
+
+Configuración de producción en Cloudflare → Workers & Pages → humagencia-web → Settings → Variables and Secrets → Production. MP_ACCESS_TOKEN es el secreto privado de la aplicación de Mercado Pago. MP_COLLECTOR_ID identifica al titular receptor verificado. Cargar titular, alias y/o CBU por el panel privado existente de empresas. Una vez verificada la cuenta bancaria receptora, TRANSFERENCIA_DESTINO_VERIFICADO debe contener el JSON exacto con claves titular, alias, cbu en ese orden (cadena vacía para el dato opcional ausente). CV_KEY sigue siendo el secreto existente para los archivos cifrados. Nunca guardar valores de producción en Git.
+
+Mantener PAQUETES_ACTIVOS ausente hasta verificar la ruta de Pages Functions, los bindings y la migración, el titular de cada medio de cobro, los permisos por comercio y la entrega de los seleccionados en un entorno aislado con credenciales de prueba. Solo tras completar la validación se puede establecer en 1. Para transferencias el administrador concilia un movimiento real en la cuenta y registra su referencia bancaria única. La ruta de descarga revisa nuevamente el comercio y la autorización del candidato.
