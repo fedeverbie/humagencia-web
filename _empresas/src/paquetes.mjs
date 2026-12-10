@@ -70,7 +70,36 @@ export async function paquetes({req,env,db,path,comercio,body,cvDisponible,trans
     ref=b.referencia;
   }
   if(!ref)return fail('SIN_ACREDITACION');
+  return acreditar(db,o,ref,cvDisponible);
+}
+async function acreditar(db,o,ref,cvDisponible) {
   for(const codigo of JSON.parse(o.perfiles))if(!await cvDisponible(codigo))return fail('REQUIERE_REVISION');
-  await db.prepare("UPDATE emp_paquetes SET estado='acreditada',referencia=? WHERE id=? AND estado='pendiente'").bind(ref,id).run();
+  await db.prepare("UPDATE emp_paquetes SET estado='acreditada',referencia=? WHERE id=? AND estado='pendiente'").bind(ref,o.id).run();
   return reply({estado:'acreditada'});
+}
+
+export async function webhookPago(req,env,db,cvDisponible) {
+  if(req.method!=='POST')return fail('METODO',405);
+  if(env.PAQUETES_ACTIVOS!=='1'||!env.MP_WEBHOOK_SECRET||!env.MP_ACCESS_TOKEN||!env.MP_COLLECTOR_ID)return fail('CERRADO',503);
+  const query=new URL(req.url).searchParams;
+  const id=query.get('data.id');
+  const requestId=req.headers.get('x-request-id');
+  const fields=(req.headers.get('x-signature')||'').split(',').map(x=>x.trim().split('='));
+  const signature=Object.fromEntries(fields);
+  if(query.getAll('data.id').length!==1||!/^\d{1,24}$/.test(id||'')||!requestId||!/^[\w-]{1,160}$/.test(requestId)||
+     fields.length!==Object.keys(signature).length||!/^\d{10}(?:\d{3})?$/.test(signature.ts||'')||!/^[0-9a-f]{64}$/i.test(signature.v1||''))return fail('FIRMA',401);
+  const instant=Number(signature.ts)*(signature.ts.length===10?1000:1);
+  if(Math.abs(Date.now()-instant)>300000)return fail('FIRMA',401);
+  const enc=new TextEncoder();
+  const key=await crypto.subtle.importKey('raw',enc.encode(env.MP_WEBHOOK_SECRET),{name:'HMAC',hash:'SHA-256'},false,['verify']);
+  const bytes=Uint8Array.from(signature.v1.match(/../g),h=>parseInt(h,16));
+  const manifest='id:'+id+';request-id:'+requestId+';ts:'+signature.ts+';';
+  if(!await crypto.subtle.verify('HMAC',key,bytes,enc.encode(manifest)))return fail('FIRMA',401);
+  // The signed resource ID is the only input used to retrieve the payment.
+  const pago=await proveedor(env,'/v1/payments/'+id);
+  if(String(pago.id)!==id||typeof pago.external_reference!=='string')return reply({recibido:true});
+  const o=await db.prepare('SELECT * FROM emp_paquetes WHERE id=?').bind(pago.external_reference).first();
+  if(!o||o.medio!=='mercadopago'||o.destino!==env.MP_COLLECTOR_ID||!verificaPago(pago,o)||o.estado==='acreditada')return reply({recibido:true});
+  const result=await acreditar(db,o,id,cvDisponible);
+  return result.ok?reply({recibido:true}):fail('REQUIERE_REVISION',503);
 }

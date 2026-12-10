@@ -1,4 +1,4 @@
-import { paquetes } from './paquetes.mjs';
+import { paquetes, webhookPago } from './paquetes.mjs';
 // HumagencIA — «Buscá personal cerca de tu comercio»: compra de acceso a un CV individual.
 //
 // Reglas que este módulo hace cumplir en el SERVIDOR, en cada pedido:
@@ -268,14 +268,16 @@ async function acreditar(env, db, id, nota) {
   return json({ orden: id, estado: 'acreditada', acceso: { comercio: o.comercio_id, perfil: o.candidato }, aviso: correo });
 }
 
+async function cvPaqueteDisponible(env,db,codigo) {
+  const v=await candidatoVendible(env,db,codigo);
+  if(!v.ok || !v.c.ref_envio || v.c.autorizacion_texto!==AUTORIZACION_TEXTO || !(Date.parse(v.c.autorizacion_fecha)<=Date.now()))return false;
+  const row=await db.prepare('SELECT * FROM emp_cv WHERE codigo=?').bind(codigo).first();
+  return !!(row && await descifrar(env,codigo,row));
+}
+
 async function procesarPaquete(req,env,db,path,comercio) {
   return paquetes({req,env,db,path,comercio,body:()=>leerJSON(req),transferencia:transferencia(await config(db)),
-    cvDisponible:async codigo=>{
-      const v=await candidatoVendible(env,db,codigo);
-      if(!v.ok || !v.c.ref_envio || v.c.autorizacion_texto !== AUTORIZACION_TEXTO || !(Date.parse(v.c.autorizacion_fecha)<=Date.now()))return false;
-      const row=await db.prepare('SELECT * FROM emp_cv WHERE codigo=?').bind(codigo).first();
-      return !!(row && await descifrar(env,codigo,row));
-    }});
+    cvDisponible:codigo=>cvPaqueteDisponible(env,db,codigo)});
 }
 
 async function admin(env, db, req, url, path) {
@@ -381,6 +383,10 @@ export async function handle(req, env) {
     return json({ empresas: true, compraConfigurada: !!(precio(cfg) && transferencia(cfg) && await claveCV(env)) });
   }
   if (!db) return err('NO_DISPONIBLE', 503);
+  if (path === 'pagos/mercadopago/webhook') {
+    try { return await webhookPago(req,env,db,codigo=>cvPaqueteDisponible(env,db,codigo)); }
+    catch { return err('REINTENTAR',503); }
+  }
   if (req.method === 'POST') {
     const origin = req.headers.get('Origin');
     if (!origin || origin !== url.origin) return err('ORIGEN', 403);

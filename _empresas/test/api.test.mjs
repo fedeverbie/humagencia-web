@@ -195,3 +195,39 @@ test('checkout MP: dos CV elegidos, total fijo, reconsulta al proveedor y entreg
     assert.equal((await s.pedir('otro','empresa/cv/'+id)).status,403);
   }
 });
+
+test('webhook firmado sin sesión: reconsulta, acredita una vez y permite reintento tras error del proveedor',async(t)=>{
+  const s=await sistema();
+  const {codigo}=await preparar(s);
+  await s.pedir('e','empresa/ingresar',{body:{codigo,comercio:'E-00001'}});
+  s.db.sql.exec(readFileSync(new URL('../migrations/0002_paquetes.sql',import.meta.url),'utf8'));
+  const {AUTORIZACION_TEXTO}=await import('../src/api.mjs');
+  s.db.sql.prepare('UPDATE emp_candidatos SET autorizacion_texto=?').run(AUTORIZACION_TEXTO);
+  const id=crypto.randomUUID();
+  s.db.sql.prepare('INSERT INTO emp_paquetes(id,comercio,perfiles,medio,destino) VALUES(?,?,?,?,?)')
+    .run(id,'E-00001','["P-AAAAAA"]','mercadopago','123');
+  Object.assign(s.env,{PAQUETES_ACTIVOS:'1',MP_ACCESS_TOKEN:'simulado',MP_WEBHOOK_SECRET:'solo-prueba',MP_COLLECTOR_ID:'123'});
+  const pago={id:55,status:'approved',status_detail:'accredited',external_reference:id,metadata:{comercio:'E-00001'},
+    currency_id:'ARS',transaction_amount:10000,transaction_amount_refunded:0,live_mode:true,collector_id:123};
+  let consultas=0, falla=false;
+  t.mock.method(globalThis,'fetch',async url=>{
+    assert.equal(url,'https://api.mercadopago.com/v1/payments/55');consultas++;
+    return falla?new Response(null,{status:503}):Response.json(pago);
+  });
+  const {createHmac}=await import('node:crypto');
+  async function aviso({secret='solo-prueba',ts=Math.floor(Date.now()/1000)}={}){
+    const v1=createHmac('sha256',secret).update('id:55;request-id:req-1;ts:'+ts+';').digest('hex');
+    return handle(new Request(ORIGIN+'/piloto/api/pagos/mercadopago/webhook?data.id=55&type=payment',{
+      method:'POST',headers:{'x-request-id':'req-1','x-signature':'ts='+ts+',v1='+v1},body:'{"status":"approved"}'}),s.env);
+  }
+  assert.equal((await aviso({secret:'incorrecta'})).status,401);
+  assert.equal((await aviso({ts:1000000000})).status,401);assert.equal(consultas,0);
+  falla=true;assert.equal((await aviso()).status,503);falla=false;
+  pago.transaction_amount=5;assert.equal((await aviso()).status,200);
+  assert.equal((await s.pedir('e','empresa/cv/P-AAAAAA')).status,403);
+  pago.transaction_amount=10000;
+  assert.equal((await aviso()).status,200);assert.equal((await aviso()).status,200);
+  assert.equal((await s.pedir('e','empresa/cv/P-AAAAAA')).status,200);
+  assert.equal((await s.pedir('e','empresa/cv/P-BBBBBB')).status,403);
+  assert.equal(s.db.sql.prepare("SELECT count(*) AS n FROM emp_avisos WHERE tipo='paquete_acreditado'").get().n,1);
+});
