@@ -44,6 +44,12 @@ async function preparar(s, { precio = 1000 } = {}) {
   return { codigo: a.data.codigo, cv };
 }
 
+function ordenIndividualAnterior(s){
+  const id='ORD-AAAAAAAA';
+  s.db.sql.prepare("INSERT INTO emp_ordenes(id,acceso_id,comercio_id,candidato,precio,estado,creada,actualizada) SELECT ?,id,comercio_id,'P-AAAAAA',1000,'pendiente','ayer','ayer' FROM emp_accesos WHERE comercio_id='E-00001'").run(id);
+  return id;
+}
+
 test('recorrido completo: tarjetas mínimas, orden única, acreditación manual y descarga solo de ese CV', async () => {
   const s = await sistema();
   const { codigo, cv } = await preparar(s);
@@ -54,14 +60,11 @@ test('recorrido completo: tarjetas mínimas, orden única, acreditación manual 
   assert.deepEqual(t.data.tarjetas.map((x) => x.perfil), ['P-AAAAAA'], 'el perfil a 13 km queda fuera del radio');
   assert.deepEqual(Object.keys(t.data.tarjetas[0]).sort(), ['disponible', 'distancia', 'miEstado', 'oficio', 'perfil', 'tarea', 'zona']);
   const d = await s.pedir('emp', 'empresa/tarjetas/P-AAAAAA');
-  assert.equal(d.data.precio, 1000); assert.equal(d.data.compraDisponible, true);
+  assert.equal(d.data.precio, 1000); assert.equal(d.data.compraDisponible, false);
   assert.equal((await s.pedir('emp', 'empresa/tarjetas/P-BBBBBB/orden', { body: {} })).status, 409, 'sin CV cargado no se cobra');
-  const o1 = await s.pedir('emp', 'empresa/tarjetas/P-AAAAAA/orden', { body: {} });
-  const o2 = await s.pedir('emp', 'empresa/tarjetas/P-AAAAAA/orden', { body: {} });
-  assert.equal(o1.status, 201); assert.equal(o2.data.repetida, true); assert.equal(o1.data.orden.id, o2.data.orden.id);
-  assert.equal(o1.data.orden.transferencia.alias, 'humagencia.prueba');
+  assert.equal((await s.pedir('emp','empresa/tarjetas/P-AAAAAA/orden',{body:{}})).status,409);
   assert.equal((await s.pedir('emp', 'empresa/cv/P-AAAAAA')).status, 403, 'orden pendiente no abre el CV');
-  const id = o1.data.orden.id;
+  const id = ordenIndividualAnterior(s);
   assert.equal((await s.pedir('emp', `admin/ordenes/${id}/acreditar`, { body: { confirmo: 'ACREDITADA' } })).status, 401, 'la empresa no puede acreditar');
   assert.equal((await s.pedir('fede', `admin/ordenes/${id}/acreditar`, { body: {} })).status, 400, 'requiere confirmación explícita');
   const ac = await s.pedir('fede', `admin/ordenes/${id}/acreditar`, { body: { confirmo: 'ACREDITADA', nota: 'visto en banco' } });
@@ -80,7 +83,7 @@ test('otro comercio no hereda el acceso; revocar la autorización corta la desca
   const otro = (await s.pedir('fede', 'admin/accesos', { body: { comercio: 'E-00002' } })).data.codigo;
   await s.pedir('emp', 'empresa/ingresar', { body: { codigo, comercio: 'E-00001' } });
   await s.pedir('emp2', 'empresa/ingresar', { body: { codigo: otro, comercio: 'E-00002' } });
-  const id = (await s.pedir('emp', 'empresa/tarjetas/P-AAAAAA/orden', { body: {} })).data.orden.id;
+  const id = ordenIndividualAnterior(s);
   await s.pedir('fede', `admin/ordenes/${id}/acreditar`, { body: { confirmo: 'ACREDITADA' } });
   assert.equal((await s.pedir('emp2', 'empresa/cv/P-AAAAAA')).status, 403);
   await s.pedir('fede', 'admin/candidatos/P-AAAAAA/revocar', { body: {} });
@@ -91,9 +94,9 @@ test('sin precio, sin clave de cifrado o con autorización revocada antes de acr
   const s = await sistema();
   const { codigo } = await preparar(s, { precio: null });
   await s.pedir('emp', 'empresa/ingresar', { body: { codigo, comercio: 'E-00001' } });
-  assert.equal((await s.pedir('emp', 'empresa/tarjetas/P-AAAAAA/orden', { body: {} })).data.error, 'PRECIO_NO_CONFIGURADO');
+  assert.equal((await s.pedir('emp', 'empresa/tarjetas/P-AAAAAA/orden', { body: {} })).data.error, 'USAR_PAQUETE');
   await s.pedir('fede', 'admin/config', { body: { precio: 1500 } });
-  const id = (await s.pedir('emp', 'empresa/tarjetas/P-AAAAAA/orden', { body: {} })).data.orden.id;
+  const id = ordenIndividualAnterior(s);
   await s.db.prepare("UPDATE emp_candidatos SET autorizacion='revocada' WHERE codigo='P-AAAAAA'").run();
   const ac = await s.pedir('fede', `admin/ordenes/${id}/acreditar`, { body: { confirmo: 'ACREDITADA' } });
   assert.equal(ac.data.estado, 'no_habilitable');
@@ -124,7 +127,7 @@ test('paquete: total fijo, sesión, selección, conciliación bancaria y entrega
   const b={medio:'transferencia',perfiles:['P-AAAAAA'],precio:1};
   assert.equal((await req('anon',path,b)).status,401);
   assert.equal((await req('e',path,b)).status,503);
-  s.db.sql.exec(readFileSync(new URL('../migrations/0002_paquetes.sql',import.meta.url),'utf8'));
+  for(const migration of ['0002_paquetes.sql','0003_devoluciones.sql'])s.db.sql.exec(readFileSync(new URL('../migrations/'+migration,import.meta.url),'utf8'));
   s.env.PAQUETES_ACTIVOS='1';
   const {AUTORIZACION_TEXTO}=await import('../src/api.mjs');
   s.db.sql.prepare('UPDATE emp_candidatos SET autorizacion_texto=?').run(AUTORIZACION_TEXTO);
@@ -140,6 +143,7 @@ test('paquete: total fijo, sesión, selección, conciliación bancaria y entrega
   assert.equal((await req('e',admin,banco)).status,401);
   assert.equal((await req('fede',admin,{...banco,importe:1})).status,409);
   assert.equal((await req('fede',admin,banco)).data.estado,'acreditada');
+  s.env.PAQUETES_ACTIVOS='0';
   assert.equal((await s.pedir('e','empresa/cv/P-AAAAAA')).status,200);
   assert.equal((await s.pedir('e','empresa/cv/P-BBBBBB')).status,403);
   await req('fede','admin/candidatos/P-AAAAAA/revocar',{});
@@ -165,10 +169,10 @@ test('checkout MP: dos CV elegidos, total fijo, reconsulta al proveedor y entreg
   await post('e','empresa/ingresar',{codigo,comercio:'E-00001'});
   await post('otro','empresa/ingresar',{codigo:otro,comercio:'E-00002'});
   await s.pedir('fede','admin/candidatos/P-BBBBBB/cv?ext=pdf',{raw:cv});
-  s.db.sql.exec(readFileSync(new URL('../migrations/0002_paquetes.sql',import.meta.url),'utf8'));
+  for(const migration of ['0002_paquetes.sql','0003_devoluciones.sql'])s.db.sql.exec(readFileSync(new URL('../migrations/'+migration,import.meta.url),'utf8'));
   const {AUTORIZACION_TEXTO}=await import('../src/api.mjs');
   s.db.sql.prepare('UPDATE emp_candidatos SET autorizacion_texto=?').run(AUTORIZACION_TEXTO);
-  Object.assign(s.env,{PAQUETES_ACTIVOS:'1',MP_ACCESS_TOKEN:'prueba-local',MP_COLLECTOR_ID:'91'});
+  Object.assign(s.env,{PAQUETES_ACTIVOS:'1',MP_ACCESS_TOKEN:'prueba-local',MP_WEBHOOK_SECRET:'solo-prueba',MP_COLLECTOR_ID:'91'});
   let preference,acreditado=false;
   t.mock.method(globalThis,'fetch',async(url,opt)=>{
     const path=new URL(url).pathname;
@@ -200,7 +204,7 @@ test('webhook firmado sin sesión: reconsulta, acredita una vez y permite reinte
   const s=await sistema();
   const {codigo}=await preparar(s);
   await s.pedir('e','empresa/ingresar',{body:{codigo,comercio:'E-00001'}});
-  s.db.sql.exec(readFileSync(new URL('../migrations/0002_paquetes.sql',import.meta.url),'utf8'));
+  for(const migration of ['0002_paquetes.sql','0003_devoluciones.sql'])s.db.sql.exec(readFileSync(new URL('../migrations/'+migration,import.meta.url),'utf8'));
   const {AUTORIZACION_TEXTO}=await import('../src/api.mjs');
   s.db.sql.prepare('UPDATE emp_candidatos SET autorizacion_texto=?').run(AUTORIZACION_TEXTO);
   const id=crypto.randomUUID();
@@ -211,13 +215,13 @@ test('webhook firmado sin sesión: reconsulta, acredita una vez y permite reinte
     currency_id:'ARS',transaction_amount:10000,transaction_amount_refunded:0,live_mode:true,collector_id:123};
   let consultas=0, falla=false;
   t.mock.method(globalThis,'fetch',async url=>{
-    assert.equal(url,'https://api.mercadopago.com/v1/payments/55');consultas++;
+    assert.equal(url,'https://api.mercadopago.com/v1/payments/'+pago.id);consultas++;
     return falla?new Response(null,{status:503}):Response.json(pago);
   });
   const {createHmac}=await import('node:crypto');
-  async function aviso({secret='solo-prueba',ts=Math.floor(Date.now()/1000)}={}){
-    const v1=createHmac('sha256',secret).update('id:55;request-id:req-1;ts:'+ts+';').digest('hex');
-    return handle(new Request(ORIGIN+'/piloto/api/pagos/mercadopago/webhook?data.id=55&type=payment',{
+  async function aviso({secret='solo-prueba',ts=Math.floor(Date.now()/1000),pid=String(pago.id)}={}){
+    const v1=createHmac('sha256',secret).update('id:'+pid+';request-id:req-1;ts:'+ts+';').digest('hex');
+    return handle(new Request(ORIGIN+'/piloto/api/pagos/mercadopago/webhook?data.id='+pid+'&type=payment',{
       method:'POST',headers:{'x-request-id':'req-1','x-signature':'ts='+ts+',v1='+v1},body:'{"status":"approved"}'}),s.env);
   }
   assert.equal((await aviso({secret:'incorrecta'})).status,401);
@@ -227,7 +231,17 @@ test('webhook firmado sin sesión: reconsulta, acredita una vez y permite reinte
   assert.equal((await s.pedir('e','empresa/cv/P-AAAAAA')).status,403);
   pago.transaction_amount=10000;
   assert.equal((await aviso()).status,200);assert.equal((await aviso()).status,200);
+  s.env.PAQUETES_ACTIVOS='0';
   assert.equal((await s.pedir('e','empresa/cv/P-AAAAAA')).status,200);
+  assert.equal((await s.pedir('e','empresa/cv/P-BBBBBB')).status,403);
+  const segunda=crypto.randomUUID();
+  s.db.sql.prepare('INSERT INTO emp_paquetes(id,comercio,perfiles,medio,destino) VALUES(?,?,?,?,?)').run(segunda,'E-00001','["P-BBBBBB"]','mercadopago','123');
+  pago.external_reference=segunda;pago.id=56;
+  // Otra notificación usa una referencia diferente para el segundo cobro.
+  await s.db.prepare("UPDATE emp_candidatos SET autorizacion='revocada' WHERE codigo='P-BBBBBB'").run();
+  assert.equal((await aviso()).status,200);assert.equal((await aviso()).status,200);
+  assert.equal(s.db.sql.prepare('SELECT referencia FROM emp_paquetes_devoluciones WHERE orden=?').get(segunda).referencia,'56');
+  assert.equal(s.db.sql.prepare("SELECT count(*) AS n FROM emp_avisos WHERE tipo='paquete_devolucion'").get().n,1);
   assert.equal((await s.pedir('e','empresa/cv/P-BBBBBB')).status,403);
   assert.equal(s.db.sql.prepare("SELECT count(*) AS n FROM emp_avisos WHERE tipo='paquete_acreditado'").get().n,1);
 });

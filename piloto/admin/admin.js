@@ -31,11 +31,11 @@ async function cargar() {
   await paquetesPendientes();
   const vendibles = d.candidatos.filter((c) => c.autorizacion === 'vigente' && c.cv_bytes).length;
   $('estado').replaceChildren(
-    n('li', d.config.precio ? 'Precio: ' + pesos(d.config.precio) : 'Precio: sin definir (no se puede comprar)'),
+    n('li', 'Paquete de hasta tres CV: ARS 10.000'),
     n('li', d.config.transferencia ? 'Transferencia: configurada' : 'Transferencia: sin datos (no se puede comprar)'),
     n('li', d.config.cifrado ? 'Cifrado de CV: activo' : 'Cifrado de CV: falta el secreto CV_KEY en Cloudflare (no se pueden cargar CV)'),
     n('li', `Perfiles con autorización vigente: ${d.candidatos.filter((c) => c.autorizacion === 'vigente').length} · con CV cargado y a la venta: ${vendibles}`));
-  $('precio').value = d.config.precio || '';
+
   $('titular').value = d.config.transferencia?.titular || '';
   $('alias').value = d.config.transferencia?.alias || '';
   $('cbu').value = d.config.transferencia?.cbu || '';
@@ -79,7 +79,7 @@ async function rechazar(o) {
 }
 $('config').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const r = await post('admin/config', { precio: $('precio').value.trim() || null, titular: $('titular').value, alias: $('alias').value, cbu: $('cbu').value.trim() });
+  const r = await post('admin/config', { titular: $('titular').value, alias: $('alias').value, cbu: $('cbu').value.trim() });
   $('configOk').textContent = r.status === 200 ? 'Guardado.' : 'Error: ' + r.data.error;
   cargar();
 });

@@ -14,14 +14,16 @@ async function proveedor(env,path,options={}) {
   return r.json();
 }
 export async function paquetes({req,env,db,path,comercio,body,cvDisponible,transferencia}) {
-  if(env.PAQUETES_ACTIVOS!=='1') return fail('VENTA_CERRADA',503);
+
   const admin=path.startsWith('admin/');
   const base=admin?'admin/paquetes':'empresa/paquetes';
+  if(!admin && path===base && req.method==='POST' && env.PAQUETES_ACTIVOS!=='1')return fail('VENTA_CERRADA',503);
+  if(!await esquemaPaquetes(db))return req.method==='GET'?reply({ordenes:[]}):fail('VENTA_CERRADA',503);
   if(path===base && req.method==='GET'){
-    const query=admin?'SELECT * FROM emp_paquetes ORDER BY creado DESC LIMIT 100':'SELECT * FROM emp_paquetes WHERE comercio=? ORDER BY creado DESC LIMIT 100';
+    const query=admin?'SELECT p.*,d.orden AS devolucion FROM emp_paquetes p LEFT JOIN emp_paquetes_devoluciones d ON p.id=d.orden ORDER BY p.creado DESC LIMIT 100':'SELECT p.*,d.orden AS devolucion FROM emp_paquetes p LEFT JOIN emp_paquetes_devoluciones d ON p.id=d.orden WHERE comercio=? ORDER BY p.creado DESC LIMIT 100';
     const st=db.prepare(query);
     const {results}=await (admin?st:st.bind(comercio)).all();
-    return reply({ordenes:results.map(o=>({id:o.id,comercio:o.comercio,perfiles:JSON.parse(o.perfiles),estado:o.estado,medio:o.medio,precio:o.precio}))});
+    return reply({ordenes:results.map(o=>({id:o.id,comercio:o.comercio,perfiles:JSON.parse(o.perfiles),estado:o.devolucion?"devolución pendiente":o.estado,medio:o.medio,precio:o.precio}))});
   }
   if(req.method!=='POST') return fail('METODO',405);
   const b=await body();
@@ -32,7 +34,7 @@ export async function paquetes({req,env,db,path,comercio,body,cvDisponible,trans
     const perfiles=JSON.stringify([...ids].sort());
     for(const id of ids) if(!await cvDisponible(id))return fail('CV_NO_DISPONIBLE');
     let destino;
-    if(b.medio==='mercadopago' && env.MP_ACCESS_TOKEN && /^\d+$/.test(env.MP_COLLECTOR_ID||'')){
+    if(b.medio==='mercadopago' && env.MP_WEBHOOK_SECRET && env.MP_ACCESS_TOKEN && /^\d+$/.test(env.MP_COLLECTOR_ID||'')){
       const user=await proveedor(env,'/users/me');
       if(String(user.id)!==env.MP_COLLECTOR_ID) return fail('DESTINO_NO_VALIDADO');
       destino=env.MP_COLLECTOR_ID;
@@ -42,7 +44,7 @@ export async function paquetes({req,env,db,path,comercio,body,cvDisponible,trans
     await db.prepare('INSERT INTO emp_paquetes(id,comercio,perfiles,medio,destino) VALUES(?,?,?,?,?) ON CONFLICT(comercio,perfiles) DO NOTHING')
       .bind(crypto.randomUUID(),comercio,perfiles,b.medio,destino).run();
     const o=await db.prepare('SELECT * FROM emp_paquetes WHERE comercio=? AND perfiles=?').bind(comercio,perfiles).first();
-    if(o.medio!==b.medio||o.destino!==destino||o.estado!=='pendiente') return fail('REVISAR_ORDEN_EXISTENTE');
+    if(o.referencia||o.medio!==b.medio||o.destino!==destino||o.estado!=='pendiente') return fail('REVISAR_ORDEN_EXISTENTE');
     if(b.medio==='transferencia')return reply({id:o.id,importe:TOTAL,transferencia});
     const pref=await proveedor(env,'/checkout/preferences',{method:'POST',headers:{'X-Idempotency-Key':o.id},body:JSON.stringify({
       external_reference:o.id,metadata:{comercio},items:[{title:'Paquete de acceso a CV autorizados',quantity:1,currency_id:'ARS',unit_price:TOTAL}]
@@ -73,14 +75,26 @@ export async function paquetes({req,env,db,path,comercio,body,cvDisponible,trans
   return acreditar(db,o,ref,cvDisponible);
 }
 async function acreditar(db,o,ref,cvDisponible) {
-  for(const codigo of JSON.parse(o.perfiles))if(!await cvDisponible(codigo))return fail('REQUIERE_REVISION');
-  await db.prepare("UPDATE emp_paquetes SET estado='acreditada',referencia=? WHERE id=? AND estado='pendiente'").bind(ref,o.id).run();
-  return reply({estado:'acreditada'});
+  let disponible=true;
+  for(const codigo of JSON.parse(o.perfiles)){
+    if(!await cvDisponible(codigo)){disponible=false;break;}
+  }
+  const acreditar=db.prepare(`UPDATE emp_paquetes SET estado='acreditada',referencia=?
+    WHERE id=? AND estado='pendiente' AND referencia IS NULL AND ?=1
+    AND NOT EXISTS (SELECT 1 FROM json_each(emp_paquetes.perfiles) i
+      LEFT JOIN emp_candidatos c ON c.codigo=i.value LEFT JOIN emp_cv v ON v.codigo=i.value
+      WHERE c.autorizacion IS NOT 'vigente' OR v.codigo IS NULL)`).bind(ref,o.id,Number(disponible));
+  const devolver=db.prepare(`INSERT INTO emp_paquetes_devoluciones(orden,medio,referencia)
+    SELECT id,medio,? FROM emp_paquetes WHERE id=? AND estado='pendiente' AND referencia IS NULL
+    ON CONFLICT(orden) DO NOTHING`).bind(ref,o.id);
+  await db.batch([acreditar,devolver]);
+  const actual=await db.prepare('SELECT estado FROM emp_paquetes WHERE id=?').bind(o.id).first();
+  return reply({estado:actual.estado==='acreditada'?'acreditada':'devolución pendiente'});
 }
 
 export async function webhookPago(req,env,db,cvDisponible) {
   if(req.method!=='POST')return fail('METODO',405);
-  if(env.PAQUETES_ACTIVOS!=='1'||!env.MP_WEBHOOK_SECRET||!env.MP_ACCESS_TOKEN||!env.MP_COLLECTOR_ID)return fail('CERRADO',503);
+  if(!env.MP_WEBHOOK_SECRET||!env.MP_ACCESS_TOKEN||!env.MP_COLLECTOR_ID)return fail('CERRADO',503);
   const query=new URL(req.url).searchParams;
   const id=query.get('data.id');
   const requestId=req.headers.get('x-request-id');
@@ -102,4 +116,8 @@ export async function webhookPago(req,env,db,cvDisponible) {
   if(!o||o.medio!=='mercadopago'||o.destino!==env.MP_COLLECTOR_ID||!verificaPago(pago,o)||o.estado==='acreditada')return reply({recibido:true});
   const result=await acreditar(db,o,id,cvDisponible);
   return result.ok?reply({recibido:true}):fail('REQUIERE_REVISION',503);
+}
+
+export async function esquemaPaquetes(db){
+  return !!await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='emp_paquetes_devoluciones'").first();
 }

@@ -62,7 +62,7 @@ function pintar() {
     $('empOtra').replaceChildren('Tu código corresponde a otro comercio. ', nodo('a', 'Ir a mi comercio', { href: '?comercio=' + encodeURIComponent(sesion.id) }));
     return;
   }
-  if(sesion.paquetes) pintarPaquetes();
+  pintarPaquetes();
   buscar();
   ordenes();
 }
@@ -104,6 +104,7 @@ function tarjeta(t) {
     c.onchange=()=>{if(c.checked && elegidos.size===3){c.checked=false;return;} if(c.checked)elegidos.add(t.perfil);else elegidos.delete(t.perfil);};
     const label=nodo('label','Seleccionar para el paquete ');label.append(c);li.append(label);return li;
   }
+  if(!sesion?.paquetes && !t.miEstado)return li;
   const b = nodo('button', t.miEstado === 'acreditada' ? 'Ver acceso' : 'Ver precio', { type: 'button' });
   b.onclick = () => verDetalle(t.perfil);
   li.append(b);
@@ -170,7 +171,8 @@ async function pintarPaquetes(){
   $('empBusqueda').append(panel);
   const estado=nodo('p','',{role:'status'});
   panel.replaceChildren(nodo('h4','Hasta tres CV seleccionados · ARS 10.000 en total'));
-  for(const [medio,titulo] of [['mercadopago','Pagar con Mercado Pago'],['transferencia','Pagar por transferencia']]){
+  if(!sesion?.paquetes)panel.append(nodo('p','Nuevas compras pausadas.'));
+  if(sesion?.paquetes)for(const [medio,titulo] of [['mercadopago','Pagar con Mercado Pago'],['transferencia','Pagar por transferencia']]){
     const b=nodo('button',titulo,{type:'button'});
     b.onclick=async()=>{
       if(!elegidos.size){estado.textContent='Seleccioná de uno a tres perfiles.';return;}

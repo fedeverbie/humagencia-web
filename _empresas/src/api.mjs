@@ -1,4 +1,4 @@
-import { paquetes, webhookPago } from './paquetes.mjs';
+import { paquetes, webhookPago, esquemaPaquetes } from './paquetes.mjs';
 // HumagencIA — «Buscá personal cerca de tu comercio»: compra de acceso a un CV individual.
 //
 // Reglas que este módulo hace cumplir en el SERVIDOR, en cada pedido:
@@ -198,7 +198,7 @@ async function detalle(env, db, ses, codigo) {
   const orden = await db.prepare("SELECT id, estado, precio FROM emp_ordenes WHERE comercio_id=? AND candidato=? AND estado IN ('pendiente','acreditada')").bind(ses.acceso.comercio_id, codigo).first();
   const d = km({ lat: ses.acceso.lat, lng: ses.acceso.lng }, v.c);
   return json({ perfil: codigo, tarea: v.c.tarea, oficio: v.c.oficio, zona: v.c.zona, distancia: banda(d).texto,
-    precio: p, moneda: 'ARS', compraDisponible: !!(v.ok && p && t), motivo: v.ok ? (p ? (t ? null : 'PAGO_NO_CONFIGURADO') : 'PRECIO_NO_CONFIGURADO') : v.motivo,
+    precio: p, moneda: 'ARS', compraDisponible: false, motivo: v.ok ? (p ? (t ? null : 'PAGO_NO_CONFIGURADO') : 'PRECIO_NO_CONFIGURADO') : v.motivo,
     orden: orden ? { id: orden.id, estado: orden.estado, precio: orden.precio, transferencia: orden.estado === 'pendiente' ? t : null } : null });
 }
 
@@ -231,7 +231,7 @@ async function descargarCV(env, db, ses, codigo) {
   if (!PERFIL_RE.test(codigo)) return err('PERFIL_INVALIDO', 404);
   const comercio = ses.acceso.comercio_id;
   const permiso = await db.prepare('SELECT p.orden_id FROM emp_permisos_cv p JOIN emp_ordenes o ON o.id=p.orden_id WHERE p.comercio_id=? AND p.candidato=? AND p.revocado IS NULL AND o.estado=\'acreditada\'').bind(comercio, codigo).first();
-  const paquete = !permiso && env.PAQUETES_ACTIVOS === '1' && await db.prepare("SELECT emp_paquetes.id AS orden_id FROM emp_paquetes, json_each(emp_paquetes.perfiles) item WHERE comercio=? AND estado='acreditada' AND item.value=? LIMIT 1").bind(comercio,codigo).first();
+  const paquete = !permiso && await esquemaPaquetes(db) && await db.prepare("SELECT emp_paquetes.id AS orden_id FROM emp_paquetes, json_each(emp_paquetes.perfiles) item WHERE comercio=? AND estado='acreditada' AND item.value=? LIMIT 1").bind(comercio,codigo).first();
   if (!permiso && !paquete) return err('SIN_ACCESO', 403);
   const c = await db.prepare('SELECT autorizacion FROM emp_candidatos WHERE codigo=?').bind(codigo).first();
   if (!c || c.autorizacion !== 'vigente') return err('AUTORIZACION_NO_VIGENTE', 403);
@@ -380,7 +380,7 @@ export async function handle(req, env) {
   if (path === 'estado') {
     if (!db) return json({ empresas: false });
     const cfg = await config(db);
-    return json({ empresas: true, compraConfigurada: !!(precio(cfg) && transferencia(cfg) && await claveCV(env)) });
+    return json({ empresas: true, compraConfigurada: env.PAQUETES_ACTIVOS==='1' && !!(await claveCV(env) && await esquemaPaquetes(db) && ((env.MP_ACCESS_TOKEN && env.MP_COLLECTOR_ID && env.MP_WEBHOOK_SECRET) || (transferencia(cfg) && env.TRANSFERENCIA_DESTINO_VERIFICADO===JSON.stringify(transferencia(cfg)))) ) });
   }
   if (!db) return err('NO_DISPONIBLE', 503);
   if (path === 'pagos/mercadopago/webhook') {
@@ -434,7 +434,7 @@ export async function handle(req, env) {
       if (path === 'empresa/tarjetas' && req.method === 'GET') return await tarjetas(env, db, ses, url);
       let m;
       if ((m = path.match(/^empresa\/tarjetas\/([A-Z0-9-]{1,12})$/)) && req.method === 'GET') return await detalle(env, db, ses, m[1]);
-      if ((m = path.match(/^empresa\/tarjetas\/([A-Z0-9-]{1,12})\/orden$/)) && req.method === 'POST') return env.PAQUETES_ACTIVOS==='1'?err('USAR_PAQUETE',409):await crearOrden(env, db, ses, m[1]);
+      if ((m = path.match(/^empresa\/tarjetas\/([A-Z0-9-]{1,12})\/orden$/)) && req.method === 'POST') return err('USAR_PAQUETE',409);
       if ((m = path.match(/^empresa\/cv\/([A-Z0-9-]{1,12})$/)) && req.method === 'GET') return await descargarCV(env, db, ses, m[1]);
       if (path === 'empresa/ordenes' && req.method === 'GET') {
         const { results } = await db.prepare('SELECT id, candidato AS perfil, precio, estado, creada, actualizada FROM emp_ordenes WHERE comercio_id=? ORDER BY creada DESC LIMIT 100').bind(ses.acceso.comercio_id).all();
