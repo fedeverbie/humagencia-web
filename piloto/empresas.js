@@ -26,7 +26,10 @@ function nodo(tag, text, attrs = {}) {
   return n;
 }
 
+const directorioEstatico = location.origin === 'https://humagencia.com.ar';
+
 async function iniciar() {
+  if (directorioEstatico) return;
   const e = await api('estado').catch(() => ({ data: {} }));
   habilitado = e.data?.empresas === true;
   if (!habilitado) return;
@@ -36,7 +39,17 @@ async function iniciar() {
 }
 
 function pintar() {
-  if (!habilitado || !ficha) return;
+  if (!ficha) return;
+  if (directorioEstatico) {
+    if (!/^E-\d{5}$/.test(ficha.id)) return;
+    const destino = new URL('https://humagencia-web.pages.dev/piloto/');
+    destino.searchParams.set('comercio', ficha.id);
+    $('empEstado').replaceChildren(nodo('a', 'Ingresar al portal de empresas de HumagencIA', {
+      href: destino.href, referrerpolicy: 'no-referrer'
+    }));
+    return;
+  }
+  if (!habilitado) return;
   $('empEstado').hidden = true;
   $('empIngreso').hidden = !!sesion;
   $('empPanel').hidden = !sesion;
