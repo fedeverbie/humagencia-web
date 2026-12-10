@@ -62,6 +62,7 @@ function pintar() {
     $('empOtra').replaceChildren('Tu código corresponde a otro comercio. ', nodo('a', 'Ir a mi comercio', { href: '?comercio=' + encodeURIComponent(sesion.id) }));
     return;
   }
+  pintarPaquetes();
   buscar();
   ordenes();
 }
@@ -69,7 +70,7 @@ function pintar() {
 $('empIngreso').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const r = await api('empresa/ingresar', { method: 'POST', body: JSON.stringify({ codigo: $('empCodigo').value, comercio: ficha?.id }) });
-  if (r.status === 200) { sesion = r.data.comercio; $('empCodigo').value = ''; pintar(); return; }
+  if (r.status === 200) { sesion = (await api('empresa/sesion')).data.comercio; $('empCodigo').value = ''; pintar(); return; }
   alertaIngreso(r.status === 429 ? 'Demasiados intentos. Probá de nuevo en 15 minutos.' : 'El código no corresponde a este comercio.');
 });
 function alertaIngreso(texto) {
@@ -77,7 +78,7 @@ function alertaIngreso(texto) {
   if (!p) { p = nodo('p', '', { id: 'empError', class: 'aviso', role: 'alert' }); $('empIngreso').append(p); }
   p.textContent = texto;
 }
-$('empSalir').addEventListener('click', async () => { await api('salir', { method: 'POST', body: '{}' }); sesion = null; $('empDetalle').hidden = true; pintar(); });
+$('empSalir').addEventListener('click', async () => { await api('salir', { method: 'POST', body: '{}' }); sesion = null; elegidos.clear(); $('empPaquetes')?.remove(); $('empDetalle').hidden = true; pintar(); });
 $('empBuscar').addEventListener('click', () => buscar());
 
 async function buscar() {
@@ -97,6 +98,13 @@ function tarjeta(t) {
   const li = nodo('li', null, { class: 'tarjeta' });
   li.append(nodo('h5', '🔒 Perfil ' + t.perfil), nodo('p', t.oficio + ' · ' + t.tarea), nodo('p', 'Zona: ' + t.zona + ' · ' + t.distancia));
   if (t.miEstado) li.append(nodo('p', ESTADOS[t.miEstado], { class: t.miEstado === 'acreditada' ? 'ok' : 'aviso' }));
+  if(sesion?.paquetes && !t.miEstado) {
+    const c=nodo('input',null,{type:'checkbox'});
+    c.checked=elegidos.has(t.perfil);
+    c.onchange=()=>{if(c.checked && elegidos.size===3){c.checked=false;return;} if(c.checked)elegidos.add(t.perfil);else elegidos.delete(t.perfil);};
+    const label=nodo('label','Seleccionar para el paquete ');label.append(c);li.append(label);return li;
+  }
+  if(!sesion?.paquetes && !t.miEstado)return li;
   const b = nodo('button', t.miEstado === 'acreditada' ? 'Ver acceso' : 'Ver precio', { type: 'button' });
   b.onclick = () => verDetalle(t.perfil);
   li.append(b);
@@ -157,4 +165,39 @@ async function ordenes() {
 }
 
 document.addEventListener('hag:ficha', (ev) => { ficha = ev.detail; $('empDetalle').hidden = true; pintar(); });
+const elegidos=new Set();
+async function pintarPaquetes(){
+  const panel=$('empPaquetes')||nodo('section',null,{id:'empPaquetes'});
+  $('empBusqueda').append(panel);
+  const estado=nodo('p','',{role:'status'});
+  panel.replaceChildren(nodo('h4','Hasta tres CV seleccionados · ARS 10.000 en total'));
+  if(!sesion?.paquetes)panel.append(nodo('p','Nuevas compras pausadas.'));
+  if(sesion?.paquetes)for(const [medio,titulo] of [['mercadopago','Pagar con Mercado Pago'],['transferencia','Pagar por transferencia']]){
+    const b=nodo('button',titulo,{type:'button'});
+    b.onclick=async()=>{
+      if(!elegidos.size){estado.textContent='Seleccioná de uno a tres perfiles.';return;}
+      b.disabled=true;
+      try{
+        const r=await api('empresa/paquetes',{method:'POST',body:JSON.stringify({medio,perfiles:[...elegidos]})});
+        if(r.data.checkout){location.assign(r.data.checkout);return;}
+        if(r.data.transferencia){
+          const t=r.data.transferencia;
+          estado.textContent=[r.data.id,'ARS 10.000',t.titular,t.alias,t.cbu,'Esperá la confirmación bancaria.'].filter(Boolean).join(' · ');
+        }else estado.textContent='La compra no está disponible. Revisá tus órdenes antes de reintentar.';
+      }finally{b.disabled=false;}
+    };panel.append(b);
+  }
+  panel.append(estado);
+  const r=await api('empresa/paquetes');
+  for(const o of r.data.ordenes||[]){
+    const row=nodo('p',o.id+' · '+o.perfiles.join(', ')+' · '+o.estado+' ');
+    if(o.estado==='acreditada')for(const id of o.perfiles)row.append(nodo('a',' Descargar '+id,{href:API+'empresa/cv/'+id}));
+    else if(o.medio==='mercadopago'){
+      const btn=nodo('button','Verificar acreditación',{type:'button'});
+      btn.onclick=async()=>{const pago=await api('empresa/paquetes/'+o.id,{method:'POST',body:'{}'});if(pago.data.estado==='acreditada')pintarPaquetes();else estado.textContent='Pago pendiente de acreditación.';};
+      row.append(btn);
+    }
+    panel.append(row);
+  }
+}
 iniciar();
