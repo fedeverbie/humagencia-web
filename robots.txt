@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /score
+Disallow: /nini
 Disallow: /piloto/admin/
 Disallow: /piloto/api/
 Sitemap: https://www.humagencia.com.ar/sitemap.xml
